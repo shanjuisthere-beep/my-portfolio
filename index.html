@@ -37,7 +37,26 @@ button.active{background:#777cf4}
 <script>
 const repo = "shanjuisthere-beep/my-portfolio";
 const branch = "main";
-let files = [];
+let files = [
+  {
+    "path": "images/品牌1.png"
+  },
+  {
+    "path": "images/品牌2.png"
+  },
+  {
+    "path": "images/品牌3.png"
+  },
+  {
+    "path": "images/品牌4.png"
+  },
+  {
+    "path": "images/插画1.jpg"
+  },
+  {
+    "path": "images/插画2.jpg"
+  }
+];
 let filter = "all";
 const grid = document.getElementById("grid");
 const message = document.getElementById("message");
@@ -59,7 +78,7 @@ function render(){
     const video = kind(file.path) === "video";
     const media = document.createElement(video ? "video" : "img");
     const path = file.path.split("/").map(encodeURIComponent).join("/");
-    media.src = "https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + path;
+    media.src = "./" + path;
     if(video){
       media.controls = true;
       media.preload = "metadata";
@@ -84,6 +103,7 @@ document.querySelectorAll("#tabs button").forEach(button=>{
   };
 });
 
+render();
 (async()=>{
   try{
     const response = await fetch(
@@ -96,7 +116,7 @@ document.querySelectorAll("#tabs button").forEach(button=>{
     render();
     if(data.truncated) message.textContent = "仓库文件过多，部分作品可能未加载。";
   }catch(e){
-    message.textContent = "加载失败，请稍后刷新网页。";
+    // 保留内置的作品清单，GitHub 接口不可用时仍可展示。
   }
 })();
 </script>
