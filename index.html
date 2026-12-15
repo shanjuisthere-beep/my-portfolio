@@ -683,14 +683,6 @@ body {
     }
     .media-box.poster-box { aspect-ratio: auto; }
     .poster-box img { height: auto; }
-    .project-video {
-      display: block;
-      width: 100%;
-      max-height: 72vh;
-      object-fit: contain;
-      background: #ece5d7;
-      border-radius: 6px;
-    }
 </style>
 </head>
 
@@ -829,18 +821,6 @@ const projects = [
     captions: ["产品介绍、用户画像与信息架构","设计规范与界面展示"]
   },
   {
-    title: "AI 视频创作与剪辑",
-    type: "AI 影像 / 视频后期",
-    role: "AI 画面生成与视频剪辑",
-    background: ["两段作品分别采用横屏书页场景叙事和竖屏文化主题呈现，探索 AI 生成画面在不同视频比例与观看场景中的应用。"],
-    idea: ["我熟练使用 AI 生成工具进行画面创作，并结合后期剪辑组织镜头、调整节奏与衔接。横屏作品围绕翻开的书页展开场景，竖屏作品结合文化建筑画面与卡通角色元素。", "通过画面筛选与剪辑整理，关注镜头之间的连贯性、字幕呈现及整体观看节奏。"],
-    summary: "两段作品展示了我在 AI 视频生成和后期剪辑方面的实践，涵盖横屏与竖屏画面制作。",
-    videos: [
-      {title:"书页场景叙事",src:"videos/1.mp4",poster:"images/ai-video-01.png"},
-      {title:"文化主题影像",src:"videos/10月27日(1).mp4",poster:"images/ai-video-02.png"}
-    ]
-  },
-  {
     title: "品牌视觉设计",
     type: "品牌 / 视觉传达",
     background: ["品牌视觉需要在有限的画面中建立清晰的识别印象。本组作品聚焦品牌元素的呈现，关注图形、色彩与版式之间的关系。", "浏览时可以留意主体与留白的安排，以及不同画面如何保持整体视觉的一致性。"],
@@ -888,27 +868,6 @@ projects.forEach((p,index)=>{
   }
   block(article,"01 / 需求背景",p.background);
   block(article,"02 / 设计思路",p.idea);
-  if(p.videos){
-    const gallery = block(article,"03 / 视频作品");
-    p.videos.forEach(v=>{
-      const slot = element("div","video-slot");
-      slot.style.marginTop = "20px";
-      const video = element("video","project-video");
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = "none";
-      const localPath = path=>"./" + path.split("/").map(encodeURIComponent).join("/");
-      video.poster = localPath(v.poster);
-      video.src = localPath(v.src);
-      video.setAttribute("aria-label",v.title);
-      const note = element("p","caption",v.title);
-      video.addEventListener("error",()=>{
-        note.textContent = v.title + " · 视频暂不可用";
-      });
-      slot.append(video,note);
-      gallery.append(slot);
-    });
-  } else {
   const gallery = block(article,"03 / 成品图片");
   p.final.forEach((src,i)=>{
     const slot = element("div","image-slot");
@@ -929,7 +888,6 @@ projects.forEach((p,index)=>{
     slot.append(button,element("div","caption",p.captions?.[i] || "成品展示 " + (i+1)));
     gallery.append(slot);
   });
-  }
   block(article,"04 / 项目小结",p.summary);
   document.getElementById("projects").append(article);
 });
