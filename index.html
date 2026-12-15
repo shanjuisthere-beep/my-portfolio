@@ -409,7 +409,45 @@ body {
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+    /* 滚动时展示作品，离开视口后可再次播放 */
+    .motion-ready .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .7s cubic-bezier(.22,1,.36,1);
+    }
+    .motion-ready .reveal[data-edge="top"] { transform: translateY(-20px); }
+    .motion-ready .reveal.is-visible,
+    .motion-ready .reveal:focus-within {
+      opacity: 1;
+      transform: none;
+    }
+    .image-button img {
+      transition: transform .55s cubic-bezier(.22,1,.36,1);
+    }
+    @media (hover: hover) {
+      .image-button:hover img { transform: scale(1.025); }
+    }
+    dialog[open] { animation: viewer-in .24s ease both; }
+    dialog[open].closing { animation: viewer-out .18s ease both; }
+    @keyframes viewer-in {
+      from { opacity: 0; transform: translateY(10px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes viewer-out {
+      from { opacity: 1; transform: none; }
+      to { opacity: 0; transform: translateY(8px) scale(.98); }
+    }
+    .project-block p + p { margin-top: 12px; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-ready .reveal, .image-button img {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      dialog[open], dialog[open].closing { animation: none; }
+    }
+</style>
 </head>
 
 <body>
@@ -438,15 +476,19 @@ body {
         <p class="hero-role">视觉传达设计</p>
 
         <p class="hero-desc">
-          关注 AI 漫剧、分镜叙事与品牌视觉设计。
-          通过画面构思、视觉系统与数字工具，
-          探索故事表达和品牌传播的多种可能。
+          关注 AI 漫剧、分镜叙事、品牌视觉与插画创作。
+          我希望通过清晰的构图、富有层次的色彩和有节奏的画面安排，
+          让视觉语言准确传递主题与情绪。<br><br>
+          这份作品集整理了品牌与插画方向的作品，
+          从设计思路到成品呈现，记录我对视觉表达的探索。
+          你可以浏览下方项目，点击图片查看细节。
         </p>
 
         <div class="hero-tags">
           <span class="tag">AI 漫剧</span>
           <span class="tag">分镜设计</span>
           <span class="tag">品牌视觉</span>
+          <span class="tag">插画创作</span>
         </div>
 
         <a class="primary" href="#work">浏览精选项目 ↓</a>
@@ -460,6 +502,7 @@ body {
         <div class="section-heading">
           <div class="eyebrow">Selected Projects</div>
           <h2>精选项目</h2>
+          <p class="caption">从品牌识别到插画表达，浏览不同主题下的视觉作品。点击作品图片可放大查看。</p>
         </div>
 
         <div id="projects"></div>
@@ -481,24 +524,21 @@ body {
           <div class="skill">
             <h3>AI 视觉创作</h3>
             <p>
-              视觉概念构思、提示词编写、
-              角色与场景画面探索、生成结果筛选与调整。
+              从视觉概念出发，围绕主题整理关键词与画面方向。通过提示词、角色和场景探索，对生成结果进行筛选与调整，关注画面一致性和叙事需要。
             </p>
           </div>
 
           <div class="skill">
             <h3>分镜与叙事</h3>
             <p>
-              镜头规划、景别变化、画面构图、
-              角色动作设计与叙事节奏安排。
+              根据故事内容规划镜头顺序，用远近景别、构图和角色动作引导观看顺序。结合画面之间的衔接，探索情绪变化与叙事节奏。
             </p>
           </div>
 
           <div class="skill">
             <h3>品牌视觉</h3>
             <p>
-              品牌概念、标志设计、色彩与字体规范、
-              品牌物料及应用场景延展。
+              围绕品牌概念探索标志、色彩与字体的组合，关注识别度和不同画面中的视觉一致性，并考虑品牌元素在各类物料中的延展。
             </p>
           </div>
 
@@ -562,17 +602,17 @@ const projects = [
   {
     title: "品牌视觉设计",
     type: "品牌 / 视觉传达",
-    background: "围绕品牌视觉的识别与传播，展示品牌设计作品。",
-    idea: "从色彩、图形与版式的组合出发，呈现品牌视觉方案。",
-    summary: "品牌视觉作品展示。",
+    background: ["品牌视觉需要在有限的画面中建立清晰的识别印象。本组作品聚焦品牌元素的呈现，关注图形、色彩与版式之间的关系。", "浏览时可以留意主体与留白的安排，以及不同画面如何保持整体视觉的一致性。"],
+    idea: ["以色彩、图形和文字的组合组织画面，让主要信息具有明确的阅读顺序。通过对比例、间距与视觉重心的调整，形成相互呼应的展示效果。", "成品图片按顺序展示，点击任意一张可以放大查看细节。"],
+    summary: "这组展示强调品牌视觉的整体感与细节表达。后续延展时，色彩、字体和图形的使用仍需保持协调，才能在不同尺寸和场景中延续识别感。",
     final: ["images/品牌1.png","images/品牌2.png","images/品牌3.png","images/品牌4.png"]
   },
   {
     title: "插画作品",
     type: "插画 / 视觉创作",
-    background: "展示插画作品中的画面表达。",
-    idea: "通过构图、色彩与细节组织画面。",
-    summary: "插画成品展示。",
+    background: ["插画可以通过画面本身传递主题、氛围和情绪。本组作品展示插画中的构图、色彩与细节表达。", "观看时可以从整体画面进入，再观察主体、背景和局部细节之间的关系。"],
+    idea: ["围绕画面主体安排空间层次，利用明暗和色彩关系引导视线。细节的疏密与边缘的处理也会影响画面的节奏。", "两张成品可分别放大浏览，便于观察局部处理与整体氛围。"],
+    summary: "这组作品呈现了插画作为视觉叙事载体的表现空间，也为继续探索不同主题和画面语言留下了方向。",
     final: ["images/插画1.jpg","images/插画2.jpg"]
   }
 ];
@@ -585,7 +625,7 @@ function element(tag, cls, value){
 function block(article, heading, description){
   const section = element("div","project-block");
   section.append(element("h4","",heading));
-  if(description) section.append(element("p","",description));
+  if(description) (Array.isArray(description) ? description : [description]).forEach(t=>section.append(element("p","",t)));
   article.append(section);
   return section;
 }
@@ -624,9 +664,32 @@ projects.forEach((p,index)=>{
   block(article,"04 / 项目小结",p.summary);
   document.getElementById("projects").append(article);
 });
-document.getElementById("close-viewer").onclick = ()=>viewer.close();
-viewer.addEventListener("click",e=>{if(e.target===viewer) viewer.close();});
+function closeViewer(){
+  if(viewer.classList.contains("closing")) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){viewer.close();return;}
+  viewer.classList.add("closing");
+  setTimeout(()=>{viewer.close();viewer.classList.remove("closing");},190);
+}
+document.getElementById("close-viewer").onclick = closeViewer;
+viewer.addEventListener("cancel",e=>{e.preventDefault();closeViewer();});
+viewer.addEventListener("click",e=>{if(e.target===viewer) closeViewer();});
 viewer.addEventListener("close",()=>viewerImage.removeAttribute("src"));
+
+if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const targets = Array.from(document.querySelectorAll(
+    ".project-header,.project-block,.image-slot,.skill,.section-heading"
+  )).filter(el=>!el.querySelector(".image-slot"));
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      const el = entry.target;
+      const bounds = entry.rootBounds;
+      el.dataset.edge = bounds && entry.boundingClientRect.top < bounds.top ? "top" : "bottom";
+      el.classList.toggle("is-visible",entry.isIntersecting && entry.intersectionRatio >= .08);
+    });
+  },{threshold:[0,.08]});
+  targets.forEach(el=>{el.classList.add("reveal");observer.observe(el);});
+  document.documentElement.classList.add("motion-ready");
+}
 </script>
 </body>
 </html>
