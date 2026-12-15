@@ -683,6 +683,97 @@ body {
     }
     .media-box.poster-box { aspect-ratio: auto; }
     .poster-box img { height: auto; }
+
+    .orbit-section { padding: 64px 0 30px; }
+    .orbit-section .container { width: min(82vw,1120px); }
+    .orbit-stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      height: clamp(360px,42vw,570px);
+      background: radial-gradient(ellipse at center,#f6f0e3 0%,#ebe2d2 100%);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+    }
+    .orbit-stage.dragging { cursor: grabbing; }
+    .orbit-track {
+      position: absolute;
+      pointer-events: none;
+      left: 14%;
+      top: 22%;
+      width: 72%;
+      height: 56%;
+      border: 1px solid #c9bba4;
+      border-radius: 50%;
+    }
+    .orbit-track-inner {
+      left: 21%;
+      top: 28%;
+      width: 58%;
+      height: 44%;
+      border-style: dashed;
+      opacity: .65;
+    }
+    .orbit-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      color: #9a8b72;
+      font-size: clamp(14px,2vw,26px);
+      letter-spacing: .22em;
+      pointer-events: none;
+    }
+    .orbit-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(100px,18%,205px);
+      aspect-ratio: 4 / 3;
+      padding: 5px;
+      border: 1px solid #d1c5b1;
+      border-radius: 8px;
+      background: #faf5eb;
+      box-shadow: 0 8px 22px #55452d24;
+      transform-origin: center;
+      will-change: transform;
+      cursor: pointer;
+    }
+    .orbit-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .orbit-card:focus-visible { outline: 2px solid #79694f; outline-offset: 3px; }
+    .orbit-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .orbit-current { color: var(--muted); font-size: 14px; }
+    .orbit-controls { display: flex; gap: 8px; }
+    .orbit-controls button {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 24px;
+      padding: 5px 14px;
+    }
+    @media(max-width:700px) {
+      .orbit-section { padding-top: 36px; }
+      .orbit-section .container { width: 92%; }
+      .orbit-stage { height: 350px; }
+      .orbit-card { width: clamp(76px,24%,110px); padding: 3px; }
+    }
 </style>
 </head>
 
@@ -724,6 +815,29 @@ body {
     </section>
 
     <!-- ===== 三个项目由底部 JavaScript 生成 ===== -->
+    <section class="orbit-section" id="orbit" aria-labelledby="orbit-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Interactive Gallery</div>
+          <h2 id="orbit-title">环绕浏览</h2>
+          <p class="caption">左右拖动作品，让它们沿轨道移动。点击图片可放大查看。</p>
+        </div>
+        <div class="orbit-stage" id="orbit-stage" aria-label="可拖动的作品展示">
+          <div class="orbit-track" aria-hidden="true"></div>
+          <div class="orbit-track orbit-track-inner" aria-hidden="true"></div>
+          <div class="orbit-center" aria-hidden="true">作品集</div>
+          <div id="orbit-cards"></div>
+        </div>
+        <div class="orbit-toolbar">
+          <div class="orbit-current" id="orbit-current">夕乐出行 · UI 设计</div>
+          <div class="orbit-controls">
+            <button type="button" id="orbit-prev" aria-label="上一件作品">←</button>
+            <button type="button" id="orbit-next" aria-label="下一件作品">→</button>
+            <button type="button" id="orbit-pause">暂停</button>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="work-section" id="work">
       <div class="container">
 
@@ -1032,6 +1146,143 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
   document.addEventListener("visibilitychange",sync);
   reduced.addEventListener("change",sync);
   resize();sync();
+})();
+
+(() => {
+  const stage = document.getElementById("orbit-stage");
+  const layer = document.getElementById("orbit-cards");
+  const current = document.getElementById("orbit-current");
+  const pause = document.getElementById("orbit-pause");
+  const works = [
+    ["images/yule-ui-01.png","夕乐出行 · UI 设计"],
+    ["images/品牌1.png","品牌视觉 01"],
+    ["images/插画1.jpg","插画作品 01"],
+    ["images/品牌2.png","品牌视觉 02"],
+    ["images/yule-ui-02.png","夕乐出行 · 界面展示"],
+    ["images/品牌3.png","品牌视觉 03"],
+    ["images/插画2.jpg","插画作品 02"],
+    ["images/品牌4.png","品牌视觉 04"]
+  ];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const step = Math.PI*2/works.length;
+  const wrap = a=>Math.atan2(Math.sin(a),Math.cos(a));
+  let angle=Math.PI/2, target=null, velocity=0, paused=reduced.matches;
+  let last=0, resumeAt=0, visible=true, dragging=false, pointer=null;
+  let startX=0,startY=0,prevX=0,prevTime=0,suppressClick=false,front=0;
+  const cards=works.map(([src,title],i)=>{
+    const card=document.createElement("button");
+    card.type="button";card.className="orbit-card";
+    card.setAttribute("aria-label","查看 " + title);
+    const img=document.createElement("img");
+    img.src="./"+src.split("/").map(encodeURIComponent).join("/");
+    img.alt=title;img.loading="lazy";img.draggable=false;
+    card.append(img);
+    card.addEventListener("click",()=>{
+      if(suppressClick) return;
+      viewerImage.src=img.src;viewerImage.alt=title;viewer.showModal();
+    });
+    card.addEventListener("focus",()=>{
+      if(card.matches(":focus-visible")) moveTo(i);
+    });
+    layer.append(card);
+    return card;
+  });
+  function nearest(){
+    return ((Math.round((Math.PI/2-angle)/step)%works.length)+works.length)%works.length;
+  }
+  function render(){
+    const w=stage.clientWidth,h=stage.clientHeight;
+    const rx=w*.36,ry=h*.28;
+    cards.forEach((card,i)=>{
+      const a=angle+i*step,depth=Math.sin(a),side=Math.cos(a);
+      const scale=.89+depth*.25;
+      const x=side*rx,y=depth*ry;
+      card.style.transform="translate(-50%,-50%) translate3d("+x+"px,"+y+"px,0) scale("+scale+") rotateY("+(-side*16)+"deg)";
+      card.style.zIndex=String(2+Math.round((depth+1)*12));
+      card.style.opacity=String(.65+(depth+1)*.175);
+    });
+    const next=nearest();
+    if(next!==front){front=next;current.textContent=works[front][1];}
+  }
+  function moveTo(i){
+    target=angle+wrap(Math.PI/2-i*step-angle);
+    velocity=0;resumeAt=performance.now()+4000;
+    if(reduced.matches){angle=target;target=null;render();}
+  }
+  function updatePause(){
+    pause.textContent=paused?"播放":"暂停";
+    pause.setAttribute("aria-label",paused?"开始自动旋转":"暂停自动旋转");
+  }
+  document.getElementById("orbit-prev").onclick=()=>moveTo((nearest()+works.length-1)%works.length);
+  document.getElementById("orbit-next").onclick=()=>moveTo((nearest()+1)%works.length);
+  pause.onclick=()=>{paused=!paused;velocity=0;target=null;resumeAt=0;updatePause();};
+  stage.addEventListener("keydown",e=>{
+    if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+      e.preventDefault();moveTo((nearest()+(e.key==="ArrowRight"?1:works.length-1))%works.length);
+    }
+  });
+  stage.addEventListener("pointerdown",e=>{
+    if(!e.isPrimary || e.button!==0) return;
+    pointer=e.pointerId;startX=prevX=e.clientX;startY=e.clientY;prevTime=performance.now();
+    dragging=false;suppressClick=false;velocity=0;target=null;
+  });
+  stage.addEventListener("pointermove",e=>{
+    if(e.pointerId!==pointer) return;
+    const dx=e.clientX-startX,dy=e.clientY-startY;
+    if(!dragging && Math.abs(dy)>12 && Math.abs(dy)>Math.abs(dx)){
+      pointer=null;return;
+    }
+    if(!dragging && Math.abs(dx)>7){
+      dragging=true;suppressClick=true;stage.classList.add("dragging");
+      stage.setPointerCapture(e.pointerId);
+    }
+    if(!dragging) return;
+    const now=performance.now(),delta=(e.clientX-prevX)*.009;
+    angle+=delta;
+    velocity=Math.max(-.004,Math.min(.004,delta/Math.max(12,now-prevTime)));
+    prevX=e.clientX;prevTime=now;render();
+  });
+  function finish(e){
+    if(e.pointerId!==pointer) return;
+    pointer=null;
+    if(dragging){
+      stage.classList.remove("dragging");
+      if(stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+      if(performance.now()-prevTime>80 || reduced.matches) velocity=0;
+      resumeAt=performance.now()+4000;
+    }
+    dragging=false;
+  }
+  stage.addEventListener("pointerup",finish);
+  stage.addEventListener("pointercancel",finish);
+  stage.addEventListener("click",e=>{
+    if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;}
+  },true);
+  stage.addEventListener("pointerdown",()=>{suppressClick=false;},true);
+  stage.addEventListener("focusin",()=>{resumeAt=Infinity;});
+  stage.addEventListener("focusout",()=>{resumeAt=performance.now()+4000;});
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;last=0;}).observe(stage);
+  }
+  function tick(now){
+    const dt=last?Math.min(40,now-last):0;last=now;
+    if(visible && !document.hidden && !dragging && pointer===null){
+      if(target!==null){
+        const diff=target-angle;
+        angle+=diff*(1-Math.exp(-dt/115));
+        if(Math.abs(diff)<.001){angle=target;target=null;}
+      } else if(Math.abs(velocity)>.00002){
+        angle+=velocity*dt;velocity*=Math.exp(-dt/230);
+      } else if(!paused && now>resumeAt && !stage.contains(document.activeElement)){
+        angle+=dt*.00016;
+      }
+      render();
+    }
+    requestAnimationFrame(tick);
+  }
+  reduced.addEventListener("change",()=>{paused=reduced.matches;velocity=0;target=null;updatePause();});
+  window.addEventListener("resize",render);
+  updatePause();render();requestAnimationFrame(tick);
 })();
 </script>
 </body>
