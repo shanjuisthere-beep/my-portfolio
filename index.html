@@ -774,6 +774,10 @@ body {
       .orbit-stage { height: 350px; }
       .orbit-card { width: clamp(76px,24%,110px); padding: 3px; }
     }
+    .project .orbit-section { padding: 8px 0 0; }
+    .project .orbit-section .container { width: 100%; }
+    .project .orbit-section .section-heading { margin-bottom: 18px; }
+    .project .orbit-section .section-heading h2 { font-size: clamp(22px,3vw,34px); }
 </style>
 </head>
 
@@ -815,12 +819,13 @@ body {
     </section>
 
     <!-- ===== 三个项目由底部 JavaScript 生成 ===== -->
-    <section class="orbit-section" id="orbit" aria-labelledby="orbit-title">
+    <template id="brand-orbit-template">
+<section class="orbit-section" id="orbit" aria-labelledby="orbit-title">
       <div class="container">
         <div class="section-heading">
-          <div class="eyebrow">Interactive Gallery</div>
-          <h2 id="orbit-title">环绕浏览</h2>
-          <p class="caption">左右拖动作品，让它们沿轨道移动。点击图片可放大查看。</p>
+          <div class="eyebrow">Brand Gallery</div>
+          <h2 id="orbit-title">品牌作品环绕浏览</h2>
+          <p class="caption">左右拖动品牌作品，让它们沿轨道移动。点击图片可放大查看。</p>
         </div>
         <div class="orbit-stage" id="orbit-stage" aria-label="可拖动的作品展示">
           <div class="orbit-track" aria-hidden="true"></div>
@@ -829,7 +834,7 @@ body {
           <div id="orbit-cards"></div>
         </div>
         <div class="orbit-toolbar">
-          <div class="orbit-current" id="orbit-current">夕乐出行 · UI 设计</div>
+          <div class="orbit-current" id="orbit-current">品牌视觉 01</div>
           <div class="orbit-controls">
             <button type="button" id="orbit-prev" aria-label="上一件作品">←</button>
             <button type="button" id="orbit-next" aria-label="下一件作品">→</button>
@@ -838,6 +843,7 @@ body {
         </div>
       </div>
     </section>
+    </template>
     <section class="work-section" id="work">
       <div class="container">
 
@@ -982,6 +988,10 @@ projects.forEach((p,index)=>{
   }
   block(article,"01 / 需求背景",p.background);
   block(article,"02 / 设计思路",p.idea);
+  if(p.title === "品牌视觉设计"){
+    const gallery = block(article,"03 / 品牌作品");
+    gallery.append(document.getElementById("brand-orbit-template").content.cloneNode(true));
+  } else {
   const gallery = block(article,"03 / 成品图片");
   p.final.forEach((src,i)=>{
     const slot = element("div","image-slot");
@@ -1002,6 +1012,7 @@ projects.forEach((p,index)=>{
     slot.append(button,element("div","caption",p.captions?.[i] || "成品展示 " + (i+1)));
     gallery.append(slot);
   });
+  }
   block(article,"04 / 项目小结",p.summary);
   document.getElementById("projects").append(article);
 });
@@ -1154,13 +1165,9 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
   const current = document.getElementById("orbit-current");
   const pause = document.getElementById("orbit-pause");
   const works = [
-    ["images/yule-ui-01.png","夕乐出行 · UI 设计"],
     ["images/品牌1.png","品牌视觉 01"],
-    ["images/插画1.jpg","插画作品 01"],
     ["images/品牌2.png","品牌视觉 02"],
-    ["images/yule-ui-02.png","夕乐出行 · 界面展示"],
     ["images/品牌3.png","品牌视觉 03"],
-    ["images/插画2.jpg","插画作品 02"],
     ["images/品牌4.png","品牌视觉 04"]
   ];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
