@@ -510,6 +510,130 @@ body {
     @media (prefers-reduced-motion: reduce) {
       .motion-ready .image-slot.reveal { transform: none; opacity: 1; transition: none; }
     }
+
+    /* 作品集封面 */
+    :root {
+      --bg: #101110;
+      --surface: #191a18;
+      --text: #e7e4dc;
+      --muted: #aaa79e;
+      --line: #353630;
+      --accent: #c6bfae;
+      --max-width: 1120px;
+    }
+    body { background: var(--bg); }
+    .navbar { background: #101110; }
+    .cover-hero {
+      min-height: 0;
+      padding: clamp(16px, 2.5vw, 40px) 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cover-wrap { width: min(82vw, 1120px); margin: 0 auto; }
+    .portfolio-cover {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      aspect-ratio: 1.7;
+      background: #c9c5b8;
+      color: #171714;
+    }
+    .cover-orb {
+      position: absolute;
+      width: 56%;
+      aspect-ratio: 1;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      transform: translate(-50%,-50%);
+      background: radial-gradient(ellipse, #080909 0%, #101110 32%, #242420 43%, #68665c 52%, #aaa596 62%, transparent 73%);
+      filter: blur(2px);
+      animation: orb-drift 9s ease-in-out infinite alternate;
+    }
+    .orb-shade {
+      position: absolute;
+      inset: -3%;
+      border-radius: 48% 52% 54% 46%;
+      background: conic-gradient(from 30deg, transparent 0deg, #080909aa 75deg, transparent 145deg, #d5d0c34d 215deg, transparent 290deg);
+      mask-image: radial-gradient(ellipse, transparent 27%, #000 45%, #000 50%, transparent 70%);
+      animation: shade-turn 13s linear infinite;
+    }
+    .cover-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      opacity: .19;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%20opacity%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+    }
+    .cover-label {
+      position: absolute;
+      z-index: 3;
+      font-family: Georgia, "Times New Roman", "Microsoft YaHei", serif;
+      font-weight: 700;
+      font-size: clamp(10px, 1.35vw, 20px);
+      line-height: 1.06;
+      letter-spacing: .015em;
+    }
+    .cover-label span { font-size: .8em; }
+    .cover-tl { top: 7%; left: 4%; }
+    .cover-tr { top: 7%; right: 4%; text-align: right; }
+    .cover-ml { top: 44%; left: 4%; }
+    .cover-ml i { display: block; width: 1px; height: 4vw; max-height: 55px; background: currentColor; margin-top: 12px; }
+    .cover-mr { right: 4%; top: 40%; writing-mode: vertical-rl; font-size: clamp(9px,1vw,15px); }
+    .cover-bl { bottom: 7%; left: 4%; }
+    .cover-br { bottom: 7%; right: 4%; }
+    .cover-title {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .06em;
+      color: #e0ddd2;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: clamp(30px, 5.4vw, 82px);
+      font-weight: 300;
+      line-height: .98;
+      text-shadow: 0 0 9px #d7d2c65c;
+    }
+    .cover-symbol { font-family: Georgia,serif; font-size: .78em; }
+    .cover-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .cover-footer a { color: var(--text); }
+    @keyframes orb-drift {
+      0% { transform: translate(-51%,-50%) rotate(-12deg) scale(.96,1.02); }
+      50% { transform: translate(-48%,-51%) rotate(12deg) scale(1.05,.98); }
+      100% { transform: translate(-50%,-49%) rotate(24deg) scale(.98,1.04); }
+    }
+    @keyframes shade-turn { to { transform: rotate(360deg); } }
+    .work-section .container, .skills-section .container, .contact-section .container {
+      width: min(82vw,1120px);
+    }
+    .media-box { background: #22231f; }
+    .primary { background: var(--text); color: var(--bg); }
+    .skills-section { background: var(--surface); }
+    .contact-lines a { color: var(--text); }
+    @media (max-width: 700px) {
+      .cover-wrap, .work-section .container, .skills-section .container, .contact-section .container { width: 92%; }
+      .portfolio-cover { aspect-ratio: 1.18; }
+      .cover-orb { width: 72%; }
+      .cover-title { font-size: clamp(32px,9vw,58px); }
+      .cover-label { font-size: clamp(9px,2.5vw,14px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cover-orb, .orb-shade { animation: none; }
+    }
+
 </style>
 </head>
 
@@ -530,46 +654,25 @@ body {
   <main>
 
     <!-- ===== 首页封面，可修改姓名和介绍 ===== -->
-    <section class="hero" id="home">
-      <div class="container hero-layout">
-        <div class="hero-copy">
-        <div class="eyebrow">Visual Communication Portfolio</div>
-
-        <h1>周睿</h1>
-
-        <p class="hero-role">视觉传达设计</p>
-
-        <p class="hero-desc">
-          关注 AI 漫剧、分镜叙事、品牌视觉与插画创作。
-          我希望通过清晰的构图、富有层次的色彩和有节奏的画面安排，
-          让视觉语言准确传递主题与情绪。<br><br>
-          这份作品集整理了品牌与插画方向的作品，
-          从设计思路到成品呈现，记录我对视觉表达的探索。
-          你可以浏览下方项目，点击图片查看细节。
-        </p>
-
-        <div class="hero-tags">
-          <span class="tag">AI 漫剧</span>
-          <span class="tag">分镜设计</span>
-          <span class="tag">品牌视觉</span>
-          <span class="tag">插画创作</span>
-        </div>
-
-        <a class="primary" href="#work">浏览精选项目 ↓</a>
-      </div>
-        <figure class="featured" aria-label="精选作品轮播">
-          <div class="featured-stage" id="featured-stage">
-            <img id="featured-image" src="./images/%E5%93%81%E7%89%8C1.png" alt="品牌视觉作品 1">
+    <section class="hero cover-hero" id="home" aria-label="作品集封面">
+      <div class="cover-wrap">
+        <div class="portfolio-cover">
+          <div class="cover-orb" aria-hidden="true"><div class="orb-shade"></div></div>
+          <div class="cover-grain" aria-hidden="true"></div>
+          <div class="cover-label cover-tl">VISUAL<br>COMMUNICATION<br><span>视觉传达设计</span></div>
+          <div class="cover-label cover-tr">ZHOU RUI<br><span>PORTFOLIO</span></div>
+          <div class="cover-label cover-ml"><span>01 / 作品集</span><i></i></div>
+          <div class="cover-label cover-mr">SELECTED WORKS</div>
+          <div class="cover-title" aria-label="周睿的作品集">
+            <span>作</span><span class="cover-symbol">◎</span><span>集</span>
           </div>
-          <figcaption class="featured-caption">
-            <span id="featured-name">品牌视觉 · 01</span>
-            <div class="featured-controls">
-              <button id="feature-prev" type="button" aria-label="上一件作品">←</button>
-              <button id="feature-next" type="button" aria-label="下一件作品">→</button>
-              <button id="feature-pause" type="button" aria-label="暂停自动播放">暂停</button>
-            </div>
-          </figcaption>
-        </figure>
+          <div class="cover-label cover-bl">DESIGN<br>PORTFOLIO</div>
+          <div class="cover-label cover-br">周睿 / ZHOU RUI</div>
+        </div>
+        <div class="cover-footer">
+          <span>品牌视觉 · 插画 · UI 设计</span>
+          <a href="#work">向下浏览作品 ↓</a>
+        </div>
       </div>
     </section>
 
@@ -750,66 +853,6 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
   document.documentElement.classList.add("motion-ready");
 }
 
-const slides = [
-  ["images/品牌1.png","品牌视觉 · 01"],
-  ["images/品牌2.png","品牌视觉 · 02"],
-  ["images/品牌3.png","品牌视觉 · 03"],
-  ["images/品牌4.png","品牌视觉 · 04"],
-  ["images/插画1.jpg","插画作品 · 01"],
-  ["images/插画2.jpg","插画作品 · 02"]
-];
-const stage = document.getElementById("featured-stage");
-const featureName = document.getElementById("featured-name");
-const pauseButton = document.getElementById("feature-pause");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-let slideIndex = 0, busy = false, paused = reduced.matches, timer;
-function slideURL(path){
-  return "./" + path.split("/").map(encodeURIComponent).join("/");
-}
-function scheduleSlides(){
-  clearInterval(timer);
-  pauseButton.textContent = paused ? "播放" : "暂停";
-  pauseButton.setAttribute("aria-label",paused ? "开始自动播放" : "暂停自动播放");
-  if(!paused && !document.hidden) timer = setInterval(()=>changeSlide(1),4200);
-}
-async function changeSlide(step){
-  if(busy) return;
-  busy = true;
-  const next = (slideIndex + step + slides.length) % slides.length;
-  const old = stage.querySelector("img");
-  const incoming = new Image();
-  incoming.alt = slides[next][1];
-  incoming.src = slideURL(slides[next][0]);
-  try{
-    await incoming.decode();
-    stage.append(incoming);
-    if(!reduced.matches && incoming.animate){
-      const enter = incoming.animate([
-        {opacity:0,transform:"translateX(" + (step>0 ? "12%" : "-12%") + ") scale(.97)"},
-        {opacity:1,transform:"translateX(0) scale(1)"}
-      ],{duration:850,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"});
-      const leave = old.animate([
-        {opacity:1,transform:"translateX(0)"},
-        {opacity:0,transform:"translateX(" + (step>0 ? "-10%" : "10%") + ")"}
-      ],{duration:750,easing:"ease-in-out",fill:"both"});
-      await Promise.all([enter.finished,leave.finished]).catch(()=>{});
-      enter.cancel();
-    }
-    old.remove();
-    slideIndex = next;
-    featureName.textContent = slides[next][1];
-  }catch(e){
-    incoming.remove();
-  }finally{
-    busy = false;
-  }
-}
-document.getElementById("feature-prev").onclick = ()=>{changeSlide(-1);scheduleSlides();};
-document.getElementById("feature-next").onclick = ()=>{changeSlide(1);scheduleSlides();};
-pauseButton.onclick = ()=>{paused = !paused;scheduleSlides();};
-document.addEventListener("visibilitychange",scheduleSlides);
-reduced.addEventListener("change",()=>{paused = reduced.matches;scheduleSlides();});
-scheduleSlides();
 </script>
 </body>
 </html>
