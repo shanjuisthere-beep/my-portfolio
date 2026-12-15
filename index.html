@@ -447,6 +447,69 @@ body {
       }
       dialog[open], dialog[open].closing { animation: none; }
     }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 72px);
+    }
+    .featured { margin: 0; min-width: 0; }
+    .featured-stage {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #e7e6e0;
+      border-radius: 8px;
+      isolation: isolate;
+    }
+    .featured-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #e7e6e0;
+    }
+    .featured-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .featured-controls { display: flex; gap: 6px; }
+    .featured-controls button {
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 5px 12px;
+      color: var(--text);
+    }
+    .featured-controls button:hover { border-color: var(--accent); }
+    .motion-ready .image-slot.reveal {
+      transform: translateY(65px) scale(.96);
+      opacity: 0;
+      transition: transform .85s cubic-bezier(.22,1,.36,1), opacity .75s ease;
+    }
+    .motion-ready .image-slot.reveal[data-edge="top"] {
+      transform: translateY(-45px) scale(.96);
+    }
+    .motion-ready .image-slot.reveal.is-visible,
+    .motion-ready .image-slot.reveal:focus-within {
+      transform: none;
+      opacity: 1;
+    }
+    @media (max-width: 800px) {
+      .hero-layout { grid-template-columns: 1fr; }
+      .featured { max-width: 620px; width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-ready .image-slot.reveal { transform: none; opacity: 1; transition: none; }
+    }
 </style>
 </head>
 
@@ -468,7 +531,8 @@ body {
 
     <!-- ===== 首页封面，可修改姓名和介绍 ===== -->
     <section class="hero" id="home">
-      <div class="container">
+      <div class="container hero-layout">
+        <div class="hero-copy">
         <div class="eyebrow">Visual Communication Portfolio</div>
 
         <h1>周睿</h1>
@@ -492,6 +556,20 @@ body {
         </div>
 
         <a class="primary" href="#work">浏览精选项目 ↓</a>
+      </div>
+        <figure class="featured" aria-label="精选作品轮播">
+          <div class="featured-stage" id="featured-stage">
+            <img id="featured-image" src="./images/%E5%93%81%E7%89%8C1.png" alt="品牌视觉作品 1">
+          </div>
+          <figcaption class="featured-caption">
+            <span id="featured-name">品牌视觉 · 01</span>
+            <div class="featured-controls">
+              <button id="feature-prev" type="button" aria-label="上一件作品">←</button>
+              <button id="feature-next" type="button" aria-label="下一件作品">→</button>
+              <button id="feature-pause" type="button" aria-label="暂停自动播放">暂停</button>
+            </div>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -690,6 +768,67 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
   targets.forEach(el=>{el.classList.add("reveal");observer.observe(el);});
   document.documentElement.classList.add("motion-ready");
 }
+
+const slides = [
+  ["images/品牌1.png","品牌视觉 · 01"],
+  ["images/品牌2.png","品牌视觉 · 02"],
+  ["images/品牌3.png","品牌视觉 · 03"],
+  ["images/品牌4.png","品牌视觉 · 04"],
+  ["images/插画1.jpg","插画作品 · 01"],
+  ["images/插画2.jpg","插画作品 · 02"]
+];
+const stage = document.getElementById("featured-stage");
+const featureName = document.getElementById("featured-name");
+const pauseButton = document.getElementById("feature-pause");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let slideIndex = 0, busy = false, paused = reduced.matches, timer;
+function slideURL(path){
+  return "./" + path.split("/").map(encodeURIComponent).join("/");
+}
+function scheduleSlides(){
+  clearInterval(timer);
+  pauseButton.textContent = paused ? "播放" : "暂停";
+  pauseButton.setAttribute("aria-label",paused ? "开始自动播放" : "暂停自动播放");
+  if(!paused && !document.hidden) timer = setInterval(()=>changeSlide(1),4200);
+}
+async function changeSlide(step){
+  if(busy) return;
+  busy = true;
+  const next = (slideIndex + step + slides.length) % slides.length;
+  const old = stage.querySelector("img");
+  const incoming = new Image();
+  incoming.alt = slides[next][1];
+  incoming.src = slideURL(slides[next][0]);
+  try{
+    await incoming.decode();
+    stage.append(incoming);
+    if(!reduced.matches && incoming.animate){
+      const enter = incoming.animate([
+        {opacity:0,transform:"translateX(" + (step>0 ? "12%" : "-12%") + ") scale(.97)"},
+        {opacity:1,transform:"translateX(0) scale(1)"}
+      ],{duration:850,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"});
+      const leave = old.animate([
+        {opacity:1,transform:"translateX(0)"},
+        {opacity:0,transform:"translateX(" + (step>0 ? "-10%" : "10%") + ")"}
+      ],{duration:750,easing:"ease-in-out",fill:"both"});
+      await Promise.all([enter.finished,leave.finished]).catch(()=>{});
+      enter.cancel();
+    }
+    old.remove();
+    slideIndex = next;
+    featureName.textContent = slides[next][1];
+  }catch(e){
+    incoming.remove();
+  }finally{
+    busy = false;
+  }
+}
+document.getElementById("feature-prev").onclick = ()=>{changeSlide(-1);scheduleSlides();};
+document.getElementById("feature-next").onclick = ()=>{changeSlide(1);scheduleSlides();};
+pauseButton.onclick = ()=>{paused = !paused;scheduleSlides();};
+document.addEventListener("visibilitychange",scheduleSlides);
+reduced.addEventListener("change",()=>{paused = reduced.matches;scheduleSlides();});
+scheduleSlides();
 </script>
 </body>
 </html>
