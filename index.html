@@ -661,6 +661,28 @@ body {
       .geometry-art { width: 78%; left: 11%; height: 76%; top: 8%; }
       .geometry-title { bottom: 10%; }
     }
+    .project-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 24px;
+    }
+    .project-highlights p {
+      margin: 0;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .project-highlights .project-award {
+      background: #ede2ca;
+      border-color: #cbbb9b;
+      color: #654a22;
+      font-weight: 600;
+    }
+    .media-box.poster-box { aspect-ratio: auto; }
+    .poster-box img { height: auto; }
 </style>
 </head>
 
@@ -787,6 +809,18 @@ body {
   <script>
 const projects = [
   {
+    title: "夕乐出行",
+    type: "适老化出行 APP / UI 视觉设计",
+    role: "团队唯一 UI 视觉设计负责人，独立完成项目 UI 设计",
+    award: "2025 年校级“挑战杯”三等奖（团队奖）",
+    background: ["项目面向老年用户的出行与便捷生活需求，围绕交通出行、联系人和紧急求助等场景设计 APP。", "团队关注老年用户使用出行软件时的操作痛点，希望通过清晰的界面与直观的功能入口提升使用便利性。"],
+    idea: ["我使用即时设计独立完成首页、联系人、个人中心、引导页、登录页及功能页面的 UI 设计，并制作页面原型、弹窗和缺省状态。", "在视觉层面，我负责启动、导航及功能图标的设计，整理配色与字体规范，统一各页面风格，并独立制作六张项目设计展示板。"],
+    summary: "项目获得中南林业科技大学 2025 年校级“挑战杯”大学生课外学术科技作品竞赛三等奖。奖项属于团队，我在团队中独立负责 UI 视觉设计。",
+    poster: true,
+    final: ["images/yule-ui-01.png","images/yule-ui-02.png"],
+    captions: ["产品介绍、用户画像与信息架构","设计规范与界面展示"]
+  },
+  {
     title: "品牌视觉设计",
     type: "品牌 / 视觉传达",
     background: ["品牌视觉需要在有限的画面中建立清晰的识别印象。本组作品聚焦品牌元素的呈现，关注图形、色彩与版式之间的关系。", "浏览时可以留意主体与留白的安排，以及不同画面如何保持整体视觉的一致性。"],
@@ -826,13 +860,19 @@ projects.forEach((p,index)=>{
   titles.append(element("h3","",p.title),element("div","project-type",p.type));
   head.append(titles);
   article.append(head);
+  if(p.role || p.award){
+    const highlights = element("div","project-highlights");
+    if(p.role) highlights.append(element("p","project-role",p.role));
+    if(p.award) highlights.append(element("p","project-award",p.award));
+    article.append(highlights);
+  }
   block(article,"01 / 需求背景",p.background);
   block(article,"02 / 设计思路",p.idea);
   const gallery = block(article,"03 / 成品图片");
   p.final.forEach((src,i)=>{
     const slot = element("div","image-slot");
     slot.style.marginTop = "14px";
-    const button = element("button","media-box image-button");
+    const button = element("button",p.poster ? "media-box image-button poster-box" : "media-box image-button");
     button.type = "button";
     const image = element("img");
     image.alt = p.title + " " + (i+1);
@@ -845,7 +885,7 @@ projects.forEach((p,index)=>{
       viewerImage.alt = image.alt;
       viewer.showModal();
     };
-    slot.append(button,element("div","caption","成品展示 " + (i+1)));
+    slot.append(button,element("div","caption",p.captions?.[i] || "成品展示 " + (i+1)));
     gallery.append(slot);
   });
   block(article,"04 / 项目小结",p.summary);
