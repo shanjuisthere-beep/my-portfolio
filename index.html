@@ -684,6 +684,37 @@ body {
     .media-box.poster-box { aspect-ratio: auto; }
     .poster-box img { height: auto; }
 
+
+#seventh{scroll-margin-top:32px}
+.reel{background:#0b191c;color:#f6efe1;container-type:inline-size}
+.reel button{display:block;border:0;padding:0;color:inherit;background:none;width:100%;text-align:inherit}
+.reel button:focus-visible{outline:3px solid #dba763;outline-offset:-4px}
+.reel img,.reel video{display:block;width:100%;height:auto}
+.reel .premiere{position:relative;display:grid;place-items:center;aspect-ratio:1040/596;background:linear-gradient(#00101444,#06121788 50%,#02111580),url(media/still-1.jpg) center/cover;text-align:center}
+.reel [hidden]{display:none}
+.reel small{display:block;letter-spacing:.19em;font:normal clamp(10px,1.15cqw,14px) Arial,sans-serif;letter-spacing:.19em}
+.premiere strong{display:block;font:500 8.4cqw/1.55 "Songti SC",SimSun,serif;letter-spacing:.14em;text-indent:.14em;text-shadow:0 1px 14px #081315}
+.premiere b{display:inline-block;margin-top:4cqw;padding:.7em 1.6em;border:1px solid #fff9;border-radius:50px;font:normal clamp(12px,1.5cqw,18px) sans-serif;background:#07141788}
+.premiere:hover b{color:#112327;background:#fff6e9}
+.reel .note{padding:5.5cqw 6cqw;display:grid;grid-template-columns:34% 1fr;gap:3cqw;align-items:center}
+.reel h4{font:500 clamp(21px,3.1cqw,40px)/1.4 "Songti SC",SimSun,serif;margin:0}
+.reel h4 small{margin-bottom:1em;color:#ccaa7b}
+.reel p{margin:0;font-size:clamp(14px,1.55cqw,18px);line-height:1.95;letter-spacing:.025em}
+.reel .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.reel .paper{background:#eae6df;color:#252f30}
+.reel .paper small{color:#795738}
+.reel .sheet{padding:0 4cqw 4cqw;gap:2cqw}
+.reel .zoom{cursor:zoom-in}
+.reel .zoom:hover img{filter:brightness(.94)}
+.reel .detail{display:grid;grid-template-columns:55% 45%;align-items:center}
+.reel .detail div{padding:4cqw}
+.reel .detail p{margin-top:1em;color:#d2d8d6}
+@container(max-width:680px){
+ .reel .note,.reel .detail{grid-template-columns:1fr}
+ .reel .note,.reel .detail div{padding:8cqw 6cqw}
+ .reel .pair:not(.sheet){grid-template-columns:1fr}
+ .reel h4 small{margin-bottom:.55em}
+}
 </style>
 </head>
 
@@ -841,10 +872,6 @@ const projects = [
     title: "第七个丈夫",
     type: "AI 短剧 / 片段练习",
     video: "media/seventh.mp4",
-    poster: true,
-    background: "我想试试把一张静态的角色图做成一段短剧，看看人物动起来以后，还能不能保留原来的神情。",
-    idea: ["我先用 ChatGPT 生成了林晚和沈砚的角色设定图。林晚穿浅色毛衣，头发有点乱，看起来很疲惫。沈砚穿深色衬衫，袖口卷起来，手里拿着案卷。","接着，我把设定图作为参考，在即梦里生成视频。我最在意的是换了角度以后，观众还能一眼认出是同一个人，所以特意准备了正脸、侧脸和不同表情的参考。"],
-    summary: "回看这段视频时，我觉得配音有点平。下次想试试让人物在开口前停一下，看看同一句台词听起来会有什么不同。",
     final: ["media/lin.png","media/shen.png"],
     captions: ["林晚 · 自由插画师","沈砚 · 刑警"]
   }
@@ -864,6 +891,48 @@ function block(article, heading, description){
 }
 const viewer = document.getElementById("image-viewer");
 const viewerImage = document.getElementById("viewer-image");
+function showFilm(article,p){
+  article.id="seventh";
+  const reel=element("div","reel");
+  reel.innerHTML=`
+    <button class="premiere" type="button" aria-label="播放《第七个丈夫》，约12秒">
+      <span><small>THE SEVENTH HUSBAND</small><strong>第七个丈夫</strong><b>▶　播放短片　00:12</b></span>
+    </button>
+    <video playsinline controls preload="none" hidden aria-label="第七个丈夫" poster="media/still-1.jpg"></video>
+    <div class="note"><h4><small>01　/　SCENE</small>审讯室里</h4>
+    <p>桌上摊着几张证件照。林晚的手指停在其中一张上。做这段短片时，我想让人先注意到桌上的照片，再去看两个人的表情。</p></div>
+    <div class="pair">
+      <button class="zoom"><img loading="lazy" src="media/still-3.jpg" alt="沈砚隔着桌子看向林晚"></button>
+      <button class="zoom"><img loading="lazy" src="media/still-4.jpg" alt="林晚抬眼回应沈砚"></button>
+    </div>
+    <div class="paper">
+      <div class="note"><h4><small>02　/　CHARACTERS</small>林晚与沈砚</h4>
+      <p>我先用 ChatGPT 做了两张角色设定图。林晚穿浅色毛衣，头发有点乱，眼睛看起来很累。沈砚穿深色衬衫，袖子挽到小臂。为了让他们换个角度也能被认出来，我把侧脸、正脸和几种表情都放在了图里。</p></div>
+      <div class="pair sheet"></div>
+    </div>
+    <div class="detail"><button class="zoom"><img loading="lazy" src="media/still-2.jpg" alt="林晚戴着戒指的手停在一张证件照上"></button>
+      <div><h4><small>03　/　DETAIL</small>手上的戒指</h4>
+      <p>我把设定图当作参考，再用 AI 生成视频。林晚的手停在照片上时，能看到设定图里那枚细细的戒指。</p></div>
+    </div>`;
+  article.append(reel);
+  const film=reel.querySelector("video"), cover=reel.querySelector(".premiere");
+  film.src=p.video;
+  cover.onclick=()=>{
+    film.hidden=false;cover.hidden=true;film.focus({preventScroll:true});
+    film.play().catch(()=>{film.controls=true});
+  };
+  film.onended=()=>{film.hidden=true;cover.hidden=false};
+  p.final.forEach((src,i)=>{
+    const btn=element("button","zoom"),img=element("img");
+    img.src=src;img.loading="lazy";img.alt=p.captions[i]+"角色设定图";
+    btn.append(img);reel.querySelector(".sheet").append(btn);
+  });
+  reel.querySelectorAll(".zoom").forEach(btn=>{
+    const img=btn.querySelector("img");
+    btn.type="button";btn.setAttribute("aria-label","放大查看"+img.alt);
+    btn.onclick=()=>{viewerImage.src=img.src;viewerImage.alt=img.alt;viewer.showModal()};
+  });
+}
 projects.forEach((p,index)=>{
   const article = element("article","project");
   const head = element("div","project-header");
@@ -878,20 +947,10 @@ projects.forEach((p,index)=>{
     if(p.award) highlights.append(element("p","project-award",p.award));
     article.append(highlights);
   }
-  if(p.video){
-    article.id="seventh";
-    const intro=block(article,"01 / 短剧片段",p.background);
-    const film=element("video");
-    film.controls=true;
-    film.playsInline=true;
-    film.preload="metadata";
-    film.src=p.video+"#t=0.1";
-    film.setAttribute("aria-label","第七个丈夫短剧片段");
-    film.style.cssText="display:block;width:100%;max-height:75vh;background:#171615;margin-top:18px";
-    intro.append(film);
-  }else block(article,"01 / 需求背景",p.background);
-  block(article,p.video?"02 / 我是怎么做的":"02 / 设计思路",p.idea);
-  const gallery = block(article,p.video?"03 / 角色设定":"03 / 成品图片");
+  if(p.video){showFilm(article,p);document.getElementById("projects").append(article);return;}
+  block(article,"01 / 需求背景",p.background);
+  block(article,"02 / 设计思路",p.idea);
+  const gallery = block(article,"03 / 成品图片");
   p.final.forEach((src,i)=>{
     const slot = element("div","image-slot");
     slot.style.marginTop = "14px";
@@ -911,7 +970,7 @@ projects.forEach((p,index)=>{
     slot.append(button,element("div","caption",p.captions?.[i] || "成品展示 " + (i+1)));
     gallery.append(slot);
   });
-  block(article,p.video?"04 / 回看时的感受":"04 / 项目小结",p.summary);
+  block(article,"04 / 项目小结",p.summary);
   document.getElementById("projects").append(article);
 });
 function closeViewer(){
