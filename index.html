@@ -746,6 +746,29 @@ body {
  .casebook .words,.casebook .aside{padding:8cqw 6cqw}
  .casebook small{margin-bottom:6px}
 }
+
+.intent{display:flex;align-items:baseline;gap:1em}
+.intent>span:first-child{flex:none}
+#xijian{scroll-margin-top:36px}
+#xijian .casebook{background:#f2ede3;color:#513d29}
+#xijian .aside{padding:4cqw}
+#xijian .duo{background:#514433;color:#fff7ea;grid-template-columns:3fr 2fr}
+#xijian .plans{padding:0 4cqw 4cqw}
+#xijian .switch{display:flex;justify-content:center;gap:1em;margin-bottom:1.2em}
+#xijian .switch button{cursor:pointer;width:auto;color:inherit;border:1px solid #948671;border-radius:30px;padding:8px 20px;font-size:15px}
+#xijian .switch [aria-pressed=true]{background:#514433;color:white}
+#xijian [hidden]{display:none}
+#xijian .rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+#xijian .rooms img{aspect-ratio:1.15;object-fit:cover}
+#xijian figure{margin:0}
+#xijian figcaption{text-align:center;font-size:14px;padding:12px 0 22px}
+#xijian .fullboard{padding:0 5cqw 5cqw}
+#xijian summary{cursor:pointer;text-align:center;padding:1em;border-top:1px solid #cfc2ac}
+@container(max-width:720px){
+ #xijian .duo{grid-template-columns:1fr}
+ #xijian .aside{padding:6cqw}
+ #xijian .rooms{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 
@@ -793,7 +816,6 @@ body {
         <div class="section-heading">
           <div class="eyebrow">Selected Projects</div>
           <h2>精选项目</h2>
-          <p class="caption">点击图片可放大查看，《第七个丈夫》可直接播放。</p>
         </div>
 
         <div id="projects"></div>
@@ -845,7 +867,7 @@ body {
               3412371269@qq.com
             </a>
           </div>
-          <div>求职意向　视觉传达设计</div>
+          <div class="intent"><span>求职意向</span><span>品牌视觉设计 · UI 设计 · <span style="display:inline-block">AIGC 视觉设计（AI 抽卡师）</span></span></div>
         </div>
 
       </div>
@@ -888,6 +910,9 @@ const projects = [
     title: "WILDROOT", type: "户外品牌 / 视觉识别设计", book:"wildroot"
   },
   {
+    title: "息间", type: "SPA 品牌展陈设计 / 个人课程概念方案 · 约 240 ㎡", book:"xijian"
+  },
+  {
     title: "多囊·知愈", type: "多囊卵巢综合征 / 信息图表设计", book:"pcos"
   },
   {
@@ -928,7 +953,7 @@ function showCase(article,p){
   function pic(n,label,cls=""){
     const button=element("button",cls),img=element("img");
     button.type="button";img.loading="lazy";img.alt=label;
-    img.src="media/"+(n?"wild"+n:"pcos")+".webp";
+    img.src="media/"+(typeof n==="string"?"x-"+n:n?"wild"+n:"pcos")+".webp";
     button.setAttribute("aria-label","放大查看"+label);
     button.append(img);
     button.onclick=()=>{
@@ -947,7 +972,29 @@ function showCase(article,p){
     const h=element("h4","",title);h.prepend(element("small","",tag));
     return group(cls,h,element("p","",copy));
   }
-  if(p.book==="wildroot"){
+  if(p.book==="xijian"){
+    const plans=group("plans"), switches=group("switch");
+    const drawings=[pic("flow","顾客与服务动线图"),pic("5","空间俯视效果图")];
+    const tabs=["动线图","俯视图"].map((label,i)=>{
+      const b=element("button","",label);b.type="button";
+      b.onclick=()=>tabs.forEach((t,j)=>{t.setAttribute("aria-pressed",String(i===j));drawings[j].hidden=i!==j});
+      return b;
+    });
+    switches.append(...tabs);tabs[0].click();plans.append(switches,...drawings);
+    const rooms=group("rooms");
+    ["香氛试闻","茶饮吧台","理疗室","休息区"].forEach((name,i)=>{
+      const f=element("figure");f.append(pic(String(8+i),name+"效果图"),element("figcaption","",name));rooms.append(f);
+    });
+    const board=element("details","fullboard");
+    board.append(element("summary","","查看完整展板与构造细节"),pic("board","息间课程展板"));
+    book.append(pic("1","息间曲墙与香氛展示区全景"),
+      note("01  /  CONCEPT","一面墙，两种节奏","我想让路过的人愿意进来试闻香氛，也让准备做理疗的人有一点隐私。在这间长 20 米、宽 12 米的店里，我用一面弯曲的墙把两种体验隔开。"),
+      group("spread duo",pic("axo","息间空间轴测图"),note("02  /  CIRCULATION","沿着曲墙走","我先在 C4D 里搭出空间，再从入口看进去。曲墙挡住了后面三间理疗室的门，沿着墙走到尽头，才会看到通往理疗区的走廊。","aside")),
+      note("03  /  PLAN","从接待到休息","进门后先到左侧接待台，再沿香氛展岛走向产品陈列区。理疗结束后，客人可以在右侧喝杯茶，再从休息区回到出口。"),
+      plans,
+      note("04  /  SENSES","让人慢下来","我用米色、木纹和暖光把几个区域连起来。除了能看见的陈列，我还安排了香氛试闻、织物触感和茶饮体验，背景声则设想用音量很低的自然声。"),
+      rooms,board);
+  }else if(p.book==="wildroot"){
     book.append(pic(1,"WILDROOT 森林封面"),
       note("01  /  IDENTITY","把山峰藏进 W","我把 W 中间的折角画成山峰的形状。把标志放到深绿色、米白色和黑色背景上，看看换了底色，山峰的轮廓还能不能一眼看清。"),
       group("spread",pic(13,"标志的四种配色"),pic(18,"帐篷、指南针和山峰等辅助图形")),
