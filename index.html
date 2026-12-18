@@ -1160,13 +1160,12 @@ const stories = {
     "数字解释了什么","两幅画的中间都比两侧亮，但亮的地方也包括衣服和头发。要判断视线是否先落在脸上，我会让观众短暂看图后指出第一眼看到的位置，再决定是否压暗裙摆和背景。"
   ],
   "第七个丈夫":[
-    "只有 12 秒，怎样用一个动作把观众带进审讯室？",
-    "对照设定图回看片段","戒指在手部近景里保留了下来，林晚的浅色毛衣和沈砚的深色衬衫也能帮助区分两人。但回听对白时，我觉得语气太平，手指停在照片上的那一刻还不够紧张。",
-    "下一次只改声音","我会保留同一组画面，做两版配音，其中一版在林晚开口前多停半秒。让观众只看一个版本，再问他们记住了哪个细节、从哪里开始感到紧张。"
+    "只有 12 秒，怎样用一个动作把观众带进审讯室？"
   ]
 };
 function finishProject(article,p){
   const [,a,b,c,d]=stories[p.title];
+  if(!a){document.getElementById("projects").append(article);return;}
   const review=element("div","review");
   for(const [heading,copy] of [[a,b],[c,d]]){
     const col=element("div");
