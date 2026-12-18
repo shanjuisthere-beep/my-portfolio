@@ -769,6 +769,18 @@ body {
  #xijian .aside{padding:6cqw}
  #xijian .rooms{grid-template-columns:1fr 1fr}
 }
+
+.story-open{font-size:clamp(18px,2.2vw,27px);font-weight:500;line-height:1.55;margin:20px 0 24px;max-width:34em}
+.review{margin-top:24px;background:#ede6d8;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,54px);color:#393429}
+.review h4{margin:0 0 9px;font-size:17px;color:#6b5637}
+.review p{margin:0;line-height:1.85;font-size:15px}
+.artpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.artpair h4{grid-column:1/-1}
+.artpair.gray img{filter:grayscale(1)}
+.artpair .caption{font-size:14px}
+.art-switch{margin-left:14px;padding:5px 14px;border:1px solid currentColor;border-radius:20px;background:transparent;color:inherit;font-size:14px}
+.art-switch[aria-pressed=true]{color:#fff;background:#453f38}
+@media(max-width:680px){.review{grid-template-columns:1fr}.artpair{column-gap:6px}.artpair .caption{font-size:12px}.art-switch{margin-left:6px}}
 </style>
 </head>
 
@@ -899,9 +911,8 @@ const projects = [
     type: "适老化出行 APP / UI 视觉设计",
     role: "团队唯一 UI 视觉设计负责人，独立完成项目 UI 设计",
     award: "2025 年校级“挑战杯”三等奖（团队奖）",
-    background: ["项目面向老年用户的出行与便捷生活需求，围绕交通出行、联系人和紧急求助等场景设计 APP。", "团队关注老年用户使用出行软件时的操作痛点，希望通过清晰的界面与直观的功能入口提升使用便利性。"],
-    idea: ["我使用即时设计独立完成首页、联系人、个人中心、引导页、登录页及功能页面的 UI 设计，并制作页面原型、弹窗和缺省状态。", "在视觉层面，我负责启动、导航及功能图标的设计，整理配色与字体规范，统一各页面风格，并独立制作六张项目设计展示板。"],
-    summary: "项目获得中南林业科技大学 2025 年校级“挑战杯”大学生课外学术科技作品竞赛三等奖。奖项属于团队，我在团队中独立负责 UI 视觉设计。",
+    background: "两位用户画像里，一位会用智能手机，却跟不上经常变化的界面。另一位出门时常要家人帮忙叫车。我想让他们平时能自己叫车，遇到意外也能找到人帮忙。",
+    idea: "我用即时设计把首页、联系人和我的做成三个固定入口。首页用图标配文字区分出行和生活服务，求助页把 110、119、120 分成不同色块，同时保留大号数字。我还画了登录、弹窗和空白状态，让操作中断时也有提示。",
     poster: true,
     final: ["images/yule-ui-01.png","images/yule-ui-02.png"],
     captions: ["产品介绍、用户画像与信息架构","设计规范与界面展示"]
@@ -918,9 +929,10 @@ const projects = [
   {
     title: "插画作品",
     type: "插画 / 视觉创作",
-    background: ["插画可以通过画面本身传递主题、氛围和情绪。本组作品展示插画中的构图、色彩与细节表达。", "观看时可以从整体画面进入，再观察主体、背景和局部细节之间的关系。"],
-    idea: ["围绕画面主体安排空间层次，利用明暗和色彩关系引导视线。细节的疏密与边缘的处理也会影响画面的节奏。", "两张成品可分别放大浏览，便于观察局部处理与整体氛围。"],
-    summary: "这组作品呈现了插画作为视觉叙事载体的表现空间，也为继续探索不同主题和画面语言留下了方向。",
+    background: "第一幅里，我让人物坐在圆环中间，像被幕布围起来的舞台演员。第二幅没有聚光灯，人物穿的又是黑裙子，裙摆很容易和暗处连成一片。",
+    idea: "第一幅用金色圆环框住上半身，再用浅色衣服接住光。第二幅把亮色留在银紫色长发上，让发丝从肩膀一直垂到腰侧，背后露出两块斜向的黄色。",
+    poster: true,
+    captions: ["红幕与圆环","银发与斜光"],
     final: ["images/插画1.jpg","images/插画2.jpg"]
   },
   {
@@ -988,7 +1000,7 @@ function showCase(article,p){
     const board=element("details","fullboard");
     board.append(element("summary","","查看完整展板与构造细节"),pic("board","息间课程展板"));
     book.append(pic("1","息间曲墙与香氛展示区全景"),
-      note("01  /  CONCEPT","一面墙，两种节奏","我想让路过的人愿意进来试闻香氛，也让准备做理疗的人有一点隐私。在这间长 20 米、宽 12 米的店里，我用一面弯曲的墙把两种体验隔开。"),
+      note("01  /  CONCEPT","一面墙，两种节奏","前场要让人愿意停下来试闻香氛，后场的理疗室又需要隐私。在这间长 20 米、宽 12 米的店里，我用一面弯曲的墙把两种体验隔开。"),
       group("spread duo",pic("axo","息间空间轴测图"),note("02  /  CIRCULATION","沿着曲墙走","我先在 C4D 里搭出空间，再从入口看进去。曲墙挡住了后面三间理疗室的门，沿着墙走到尽头，才会看到通往理疗区的走廊。","aside")),
       note("03  /  PLAN","从接待到休息","进门后先到左侧接待台，再沿香氛展岛走向产品陈列区。理疗结束后，客人可以在右侧喝杯茶，再从休息区回到出口。"),
       plans,
@@ -996,7 +1008,7 @@ function showCase(article,p){
       rooms,board);
   }else if(p.book==="wildroot"){
     book.append(pic(1,"WILDROOT 森林封面"),
-      note("01  /  IDENTITY","把山峰藏进 W","我把 W 中间的折角画成山峰的形状。把标志放到深绿色、米白色和黑色背景上，看看换了底色，山峰的轮廓还能不能一眼看清。"),
+      note("01  /  IDENTITY","把山峰藏进 W","我把 W 中间的折角画成山峰的形状。再把山峰的折线延伸到包装上。即使放不下完整的品牌名，也能留住这个形状。"),
       group("spread",pic(13,"标志的四种配色"),pic(18,"帐篷、指南针和山峰等辅助图形")),
       group("spread duo",pic(24,"工作证正反面"),note("02  /  PACKAGING","从工作证到包装","工作证的正反面用了相反的深浅配色。我把帐篷放在纸袋上，把指南针做成吊牌上的图案，再让山峰沿着盒子的边缘连成一圈。","aside")),
       group("spread",pic(35,"手提袋、吊牌与包装盒"),pic(33,"WILDROOT 户外背包")),
@@ -1042,7 +1054,7 @@ function showFilm(article,p){
     </div>
     <div class="detail"><button class="zoom"><img loading="lazy" src="media/still-2.jpg" alt="林晚戴着戒指的手停在一张证件照上"></button>
       <div><h4><small>03　/　DETAIL</small>手上的戒指</h4>
-      <p>我把设定图当作参考，再用 AI 生成视频。林晚的手停在照片上时，能看到设定图里那枚细细的戒指。</p></div>
+      <p>我把设定图交给 AI 生成视频时，特意关注手部近景。手指停在哪张照片上、戒指有没有留下来，都会影响这一幕怎么被理解。</p></div>
     </div>`;
   article.append(reel);
   const film=reel.querySelector("video"), cover=reel.querySelector(".premiere");
@@ -1063,6 +1075,49 @@ function showFilm(article,p){
     btn.onclick=()=>{viewerImage.src=img.src;viewerImage.alt=img.alt;viewer.showModal()};
   });
 }
+const stories = {
+  "夕乐出行":[
+    "一个人出门，交通出行和紧急求助，哪一个更容易找到？",
+    "对照原型看入口","从首页可以直接找到「交通出行」，「紧急求助」则归在「便捷生活」下。按信息架构数，找到求助要多进一层。这个差别让我重新考虑，紧急功能是否应该单独放到首页。",
+    "下一版怎么测","做一版首页直接显示求助入口的原型，请长者分别在两版里找到 120，停在模拟确认页。记录第一次点对的人数、用时和误触次数，再决定是否保留新入口。"
+  ],
+  "WILDROOT":[
+    "工作证只有掌心大，门店招牌却隔着一条街。怎样让人认出同一个 W？",
+    "把标志放到不同底色上","我从配色图里取了两组颜色。深绿标志配米白底，明暗对比约 9.0∶1。换成白标配深绿底，约 10.7∶1。门店暗墙上用白标，字和山峰的轮廓都更突出。",
+    "缩小后还认得吗？","配色图只能说明明暗差异。下一步我会把带字版和单独的 W 印成同样大小的吊牌，逐级缩小，记录还能读出品牌名、认出山峰的最小尺寸。"
+  ],
+  "息间":[
+    "一个想进店试香的人，和一个刚结束理疗的人，会在哪里碰面？",
+    "沿着图上的两条线走一遍","从接待台往里看，曲墙挡住了三间理疗室的门。再沿着虚线看，工作人员和顾客仍要共用墙后的走廊。曲墙解决了视线遮挡，通行还会互相影响。",
+    "下一版先改哪一处","我会先把常用物品的收纳点移近理疗室，再在两版平面图上模拟同一轮接待和补货，比较服务人员的步行距离和两条路线的重叠长度。"
+  ],
+  "多囊·知愈":[
+    "第一次听到“多囊”，读者会先看懂它发生在哪里，还是先被一整页数字难住？",
+    "把海报缩到手机宽度","缩小后，中间的粉色插画依然醒目，底部地图和柱状图的标注却很难直接读清。所以我保留整张海报，也加了局部图和原图查看，方便在整体和细节之间切换。",
+    "读者能找到答案吗？","下一步先核对数据来源和统计口径，再请读者分别在整图版和分区版里找到卵泡示意、读出指定年龄段的图例，比较查找用时和答对的比例。"
+  ],
+  "插画作品":[
+    "拿掉颜色，两张画里的人物还能从暗背景里显出来吗？",
+    "切到灰度看明暗","我把两幅画缩到 120 × 175 像素，按同一标准转成灰度图，比较上半身附近同一高度的三块等大区域。按 0 到 255 的灰度值计算，第一幅中间是 101，左右都是 58。第二幅中间是 93，左右是 55 和 45。灰度越高，画面越亮。",
+    "数字解释了什么","两幅画的中间都比两侧亮，但亮的地方也包括衣服和头发。要判断视线是否先落在脸上，我会让观众短暂看图后指出第一眼看到的位置，再决定是否压暗裙摆和背景。"
+  ],
+  "第七个丈夫":[
+    "只有 12 秒，怎样用一个动作把观众带进审讯室？",
+    "对照设定图回看片段","戒指在手部近景里保留了下来，林晚的浅色毛衣和沈砚的深色衬衫也能帮助区分两人。但回听对白时，我觉得语气太平，手指停在照片上的那一刻还不够紧张。",
+    "下一次只改声音","我会保留同一组画面，做两版配音，其中一版在林晚开口前多停半秒。让观众只看一个版本，再问他们记住了哪个细节、从哪里开始感到紧张。"
+  ]
+};
+function finishProject(article,p){
+  const [,a,b,c,d]=stories[p.title];
+  const review=element("div","review");
+  for(const [heading,copy] of [[a,b],[c,d]]){
+    const col=element("div");
+    col.append(element("h4","",heading),element("p","",copy));
+    review.append(col);
+  }
+  article.append(review);
+  document.getElementById("projects").append(article);
+}
 projects.forEach((p,index)=>{
   const article = element("article","project");
   const head = element("div","project-header");
@@ -1070,18 +1125,30 @@ projects.forEach((p,index)=>{
   const titles = element("div");
   titles.append(element("h3","",p.title),element("div","project-type",p.type));
   head.append(titles);
-  article.append(head);
+  article.append(head,element("p","story-open",stories[p.title][0]));
   if(p.role || p.award){
     const highlights = element("div","project-highlights");
     if(p.role) highlights.append(element("p","project-role",p.role));
     if(p.award) highlights.append(element("p","project-award",p.award));
     article.append(highlights);
   }
-  if(p.book){showCase(article,p);document.getElementById("projects").append(article);return;}
-  if(p.video){showFilm(article,p);document.getElementById("projects").append(article);return;}
-  block(article,"01 / 需求背景",p.background);
-  block(article,"02 / 设计思路",p.idea);
-  const gallery = block(article,"03 / 成品图片");
+  if(p.book){showCase(article,p);finishProject(article,p);return;}
+  if(p.video){showFilm(article,p);finishProject(article,p);return;}
+  block(article,p.poster && !p.role?"01 / 两种暗场":"01 / 从两位长者的出行习惯说起",p.background);
+  block(article,p.role?"02 / 把常用功能放在固定位置":"02 / 把亮色留在哪里",p.idea);
+  const gallery = block(article,p.role?"03 / 从信息架构到界面":"03 / 原色与灰度");
+  if(p.title==="插画作品"){
+    gallery.classList.add("artpair");
+    const toggle=element("button","art-switch","看灰度");
+    toggle.type="button";
+    toggle.setAttribute("aria-pressed","false");
+    toggle.onclick=()=>{
+      const gray=gallery.classList.toggle("gray");
+      toggle.setAttribute("aria-pressed",String(gray));
+      toggle.textContent=gray?"恢复原色":"看灰度";
+    };
+    gallery.querySelector("h4").append(toggle);
+  }
   p.final.forEach((src,i)=>{
     const slot = element("div","image-slot");
     slot.style.marginTop = "14px";
@@ -1094,6 +1161,7 @@ projects.forEach((p,index)=>{
     button.setAttribute("aria-label","放大 " + image.alt);
     button.append(image);
     button.onclick = ()=>{
+      viewerImage.style.filter=gallery.classList.contains("gray")?"grayscale(1)":"";
       viewerImage.src = image.src;
       viewerImage.alt = image.alt;
       viewer.showModal();
@@ -1101,8 +1169,8 @@ projects.forEach((p,index)=>{
     slot.append(button,element("div","caption",p.captions?.[i] || "成品展示 " + (i+1)));
     gallery.append(slot);
   });
-  block(article,"04 / 项目小结",p.summary);
-  document.getElementById("projects").append(article);
+
+  finishProject(article,p);
 });
 function closeViewer(){
   if(viewer.classList.contains("closing")) return;
@@ -1113,7 +1181,7 @@ function closeViewer(){
 document.getElementById("close-viewer").onclick = closeViewer;
 viewer.addEventListener("cancel",e=>{e.preventDefault();closeViewer();});
 viewer.addEventListener("click",e=>{if(e.target===viewer) closeViewer();});
-viewer.addEventListener("close",()=>viewerImage.removeAttribute("src"));
+viewer.addEventListener("close",()=>{viewerImage.style.filter="";viewerImage.removeAttribute("src")});
 
 if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
   const targets = Array.from(document.querySelectorAll(
