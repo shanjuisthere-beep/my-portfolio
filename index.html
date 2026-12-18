@@ -1215,10 +1215,11 @@ projects.forEach((p,index)=>{
  const menu=element("details","quick-nav"),trigger=element("summary","","☰　项目导航");
  const rail=element("nav","rail");rail.setAttribute("aria-label","作品快速导航");
  menu.append(trigger,rail);document.body.append(menu);
- const entries=[["home","回到封面","↑"],...projects.map((p,i)=>[p.anchor,p.category,String(i+1).padStart(2,"0")]),["skills","技能介绍","技"],["contact","联系方式","↓"]];
+ const entries=[["home","回到封面","↑"],...projects.map((p,i)=>[p.anchor,p.category,String(i+1).padStart(2,"0")]),["skills","技能介绍","技"],["contact","联系方式",""]];
  const targets=entries.map(([id])=>document.getElementById(id));
  const links=entries.map(([id,label,num])=>{
-   const a=element("a","",num);a.href="#"+id;a.setAttribute("aria-label",label);a.append(element("span","",label));rail.append(a);
+   const a=element("a","",num);a.href="#"+id;a.setAttribute("aria-label",label);if(id==="contact")a.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.3"/><path d="m3.5 6.5 8.5 6.4 8.5-6.4"/></svg>';
+   a.append(element("span","",label));rail.append(a);
    a.onclick=()=>{if(compact.matches)menu.open=false};
    return a;
  });
