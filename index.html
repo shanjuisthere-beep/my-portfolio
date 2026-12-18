@@ -781,6 +781,43 @@ body {
 .art-switch{margin-left:14px;padding:5px 14px;border:1px solid currentColor;border-radius:20px;background:transparent;color:inherit;font-size:14px}
 .art-switch[aria-pressed=true]{color:#fff;background:#453f38}
 @media(max-width:680px){.review{grid-template-columns:1fr}.artpair{column-gap:6px}.artpair .caption{font-size:12px}.art-switch{margin-left:6px}}
+
+#projects article.project{scroll-margin-top:var(--nav-offset,80px)}
+.project-header .project-type{margin-top:5px;line-height:1.65}
+.project-type strong{font-size:16px;font-weight:600;color:var(--text)}
+.quick-nav{position:fixed;right:clamp(12px,2vw,36px);top:50%;transform:translateY(-50%);z-index:15;--step:clamp(34px,5vh,46px)}
+.quick-nav .rail,.quick-nav summary{background:#fbf8f0f7;border:1px solid #806b492e;box-shadow:0 5px 22px #39260512;border-radius:32px}
+.quick-nav .rail{display:grid;position:relative;padding:5px}
+.quick-nav .rail:before{content:"";position:absolute;top:5px;left:5px;width:var(--step);height:var(--step);border-radius:50%;background:#594c39;transform:translateY(var(--at,0%));transition:transform .28s ease}
+.quick-nav a{display:grid;place-items:center;position:relative;width:var(--step);height:var(--step);font:600 13px Arial,sans-serif;text-decoration:none;color:#685940;border-radius:50%;transition:color .2s}
+.quick-nav a[aria-current]{color:white}
+.quick-nav a span{position:absolute;right:calc(100% + 12px);white-space:nowrap;pointer-events:none;color:#fff;background:#493e30;border-radius:6px;padding:9px 14px;opacity:0;transform:translateX(5px);transition:.2s}
+.quick-nav a:hover span,.quick-nav a:focus-visible span{opacity:1;transform:none}
+.quick-nav summary{display:none;list-style:none;cursor:pointer}
+.quick-nav summary::-webkit-details-marker{display:none}
+.quick-nav a:first-child,.quick-nav a:last-child{font-size:19px}
+@media(max-width:900px),(max-height:480px){
+ .quick-nav{top:auto;transform:none;bottom:calc(14px + env(safe-area-inset-bottom));right:12px;--step:44px}
+ .quick-nav summary{display:block;width:max-content;margin-left:auto;padding:11px 15px;font-size:14px}
+ .quick-nav[open] summary{margin-bottom:8px}
+ .quick-nav .rail{border-radius:18px;max-height:calc(100dvh - 105px);overflow:auto;width:212px}
+ .quick-nav .rail:before{display:none}
+ .quick-nav a{display:flex;gap:15px;padding:0 16px;width:100%;border-radius:12px}
+ .quick-nav a[aria-current]{background:#594c39}
+ .quick-nav a span{position:static;background:none;opacity:1;transform:none;padding:0;color:inherit;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.quick-nav .rail:before,.quick-nav a,.quick-nav a span{transition:none}}
+
+/* Reserve image space so distant section links stay in place during lazy loading. */
+#yule img{aspect-ratio:auto 756/1069}
+#illustration img{aspect-ratio:auto 1079/1579}
+#wildroot img{aspect-ratio:auto 567/427}
+#pcos img,#xijian .fullboard img{aspect-ratio:auto 1055/1491}
+#xijian img[src$="x-1.webp"]{aspect-ratio:auto 1536/482}
+#xijian img[src$="x-axo.webp"],#xijian img[src$="x-5.webp"]{aspect-ratio:auto 16/11}
+#xijian img[src$="x-flow.webp"]{aspect-ratio:auto 2800/2050}
+.reel img{aspect-ratio:auto 1040/596}
+.reel .sheet img{aspect-ratio:auto 2/3}
 </style>
 </head>
 
@@ -907,8 +944,7 @@ body {
   <script>
 const projects = [
   {
-    title: "夕乐出行",
-    type: "适老化出行 APP / UI 视觉设计",
+    title: "夕乐出行", category: "UI 设计", anchor: "yule", type: "适老化出行 APP",
     role: "团队唯一 UI 视觉设计负责人，独立完成项目 UI 设计",
     award: "2025 年校级“挑战杯”三等奖（团队奖）",
     background: "两位用户画像里，一位会用智能手机，却跟不上经常变化的界面。另一位出门时常要家人帮忙叫车。我想让他们平时能自己叫车，遇到意外也能找到人帮忙。",
@@ -918,17 +954,16 @@ const projects = [
     captions: ["产品介绍、用户画像与信息架构","设计规范与界面展示"]
   },
   {
-    title: "WILDROOT", type: "户外品牌 / 视觉识别设计", book:"wildroot"
+    title: "WILDROOT", category: "品牌视觉设计", anchor: "wildroot", type: "户外品牌视觉识别系统", book:"wildroot"
   },
   {
-    title: "息间", type: "SPA 品牌展陈设计 / 个人课程概念方案 · 约 240 ㎡", book:"xijian"
+    title: "息间", category: "展陈设计", anchor: "xijian", type: "SPA 品牌展示空间 · 个人课程方案 · 约 240 ㎡", book:"xijian"
   },
   {
-    title: "多囊·知愈", type: "多囊卵巢综合征 / 信息图表设计", book:"pcos"
+    title: "多囊·知愈", category: "信息图表设计", anchor: "pcos", type: "多囊卵巢综合征信息可视化", book:"pcos"
   },
   {
-    title: "插画作品",
-    type: "插画 / 视觉创作",
+    title: "插画作品", category: "插画设计", anchor: "illustration", type: "角色插画练习",
     background: "第一幅里，我让人物坐在圆环中间，像被幕布围起来的舞台演员。第二幅没有聚光灯，人物穿的又是黑裙子，裙摆很容易和暗处连成一片。",
     idea: "第一幅用金色圆环框住上半身，再用浅色衣服接住光。第二幅把亮色留在银紫色长发上，让发丝从肩膀一直垂到腰侧，背后露出两块斜向的黄色。",
     poster: true,
@@ -936,8 +971,7 @@ const projects = [
     final: ["images/插画1.jpg","images/插画2.jpg"]
   },
   {
-    title: "第七个丈夫",
-    type: "AI 短剧 / 片段练习",
+    title: "第七个丈夫", category: "AI 短剧设计", anchor: "seventh", type: "悬疑短剧片段 · 12 秒",
     video: "media/seventh.mp4",
     final: ["media/lin.png","media/shen.png"],
     captions: ["林晚 · 自由插画师","沈砚 · 刑警"]
@@ -1123,7 +1157,10 @@ projects.forEach((p,index)=>{
   const head = element("div","project-header");
   head.append(element("div","project-number",String(index+1).padStart(2,"0")));
   const titles = element("div");
-  titles.append(element("h3","",p.title),element("div","project-type",p.type));
+  article.id=p.anchor;
+  const sub=element("div","project-type");
+  sub.append(element("strong","",p.anchor==="illustration"?"红幕与圆环 · 银发与斜光":p.title),"　/　"+p.type);
+  titles.append(element("h3","",p.category),sub);
   head.append(titles);
   article.append(head,element("p","story-open",stories[p.title][0]));
   if(p.role || p.award){
@@ -1172,6 +1209,44 @@ projects.forEach((p,index)=>{
 
   finishProject(article,p);
 });
+
+(()=>{
+ const compact=matchMedia("(max-width:900px),(max-height:480px)");
+ const menu=element("details","quick-nav"),trigger=element("summary","","☰　项目导航");
+ const rail=element("nav","rail");rail.setAttribute("aria-label","作品快速导航");
+ menu.append(trigger,rail);document.body.append(menu);
+ const entries=[["home","回到封面","↑"],...projects.map((p,i)=>[p.anchor,p.category,String(i+1).padStart(2,"0")]),["skills","技能介绍","技"],["contact","联系方式","↓"]];
+ const targets=entries.map(([id])=>document.getElementById(id));
+ const links=entries.map(([id,label,num])=>{
+   const a=element("a","",num);a.href="#"+id;a.setAttribute("aria-label",label);a.append(element("span","",label));rail.append(a);
+   a.onclick=()=>{if(compact.matches)menu.open=false};
+   return a;
+ });
+ let active=-1,queued=false;
+ function update(){
+   queued=false;
+   const edge=document.querySelector(".navbar").offsetHeight+Math.min(130,innerHeight*.18);
+   let i=0;
+   targets.forEach((t,n)=>{if(t.getBoundingClientRect().top<=edge)i=n});
+   if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)i=links.length-1;
+   if(i===active)return;
+   active=i;
+   links.forEach((a,n)=>n===i?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current"));
+   rail.style.setProperty("--at",i*100+"%");
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}
+ function layout(){
+   menu.open=!compact.matches;
+   document.documentElement.style.setProperty("--nav-offset",document.querySelector(".navbar").offsetHeight+8+"px");
+   schedule();
+ }
+ layout();compact.addEventListener("change",layout);
+ window.addEventListener("scroll",schedule,{passive:true});
+ window.addEventListener("resize",schedule);
+ new ResizeObserver(schedule).observe(document.querySelector("main"));
+ document.addEventListener("click",e=>{if(compact.matches&&!menu.contains(e.target))menu.open=false});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&compact.matches&&menu.open){menu.open=false;trigger.focus()}});
+})();
 function closeViewer(){
   if(viewer.classList.contains("closing")) return;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){viewer.close();return;}
