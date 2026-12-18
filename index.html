@@ -715,6 +715,37 @@ body {
  .reel .pair:not(.sheet){grid-template-columns:1fr}
  .reel h4 small{margin-bottom:.55em}
 }
+
+#pcos,#wildroot{scroll-margin-top:36px}
+.casebook{container-type:inline-size;background:#152b22;color:#f4f0e6}
+.casebook .spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.casebook button{background:none;display:block;padding:0;border:0;width:100%;cursor:zoom-in;overflow:hidden}
+.casebook button:focus-visible{outline:3px solid #df8e48;outline-offset:-4px}
+.casebook img{display:block;width:100%;height:auto}
+.casebook .words{padding:5cqw 6cqw;display:grid;grid-template-columns:37% 1fr;align-items:center;gap:4cqw}
+.casebook h4{font-weight:500;font-size:clamp(21px,3.1cqw,38px);line-height:1.35;margin:0}
+.casebook small{display:block;font:12px/1.5 Arial,sans-serif;letter-spacing:.14em;margin-bottom:12px}
+.casebook p{font-size:clamp(14px,1.5cqw,18px);line-height:1.9;margin:0}
+.casebook .duo{grid-template-columns:1fr 1fr;align-items:center;background:#e9e5da;color:#193126}
+.casebook .aside{padding:5cqw}
+.casebook .aside p{margin-top:1em}
+#pcos .casebook{background:#293962;color:#fff7f1}
+#pcos .casebook small{color:#fdbbbe}
+#pcos .paper{padding:3cqw;background:#e3ddda}
+#pcos .crop{aspect-ratio:1.6;position:relative;background:#eeeae5}
+#pcos .crop img{position:absolute;max-width:none;width:135%;top:-45%;left:-35%}
+#pcos .icons img{width:362%;top:-177%;left:0}
+#pcos .footnote{font-size:14px;padding:1.4em 5%;text-align:center}
+#image-viewer .viewer-bar{position:sticky;top:0;z-index:2;gap:10px}
+#image-viewer .viewer-bar button{background:#f3eddf}
+#viewer-image{cursor:zoom-in}
+#image-viewer.enlarged #viewer-image{max-width:none;max-height:none;cursor:zoom-out}
+#image-viewer.enlarged .viewer-bar{left:0}
+@container(max-width:640px){
+ .casebook .words,.casebook .duo{grid-template-columns:1fr}
+ .casebook .words,.casebook .aside{padding:8cqw 6cqw}
+ .casebook small{margin-bottom:6px}
+}
 </style>
 </head>
 
@@ -749,7 +780,7 @@ body {
           <div class="cover-label cover-br">周睿 / ZHOU RUI</div>
         </div>
         <div class="cover-footer">
-          <span>品牌视觉 · 插画 · UI 设计</span>
+          <span>品牌视觉 · 信息图表 · 插画 · UI 设计</span>
           <a href="#work">向下浏览作品 ↓</a>
         </div>
       </div>
@@ -831,6 +862,7 @@ body {
   <!-- 图片放大窗口 -->
   <dialog id="image-viewer">
     <div class="viewer-bar">
+      <button class="close-btn" id="zoom-viewer">查看原图</button>
       <button class="close-btn" id="close-viewer">
         关闭 ×
       </button>
@@ -853,12 +885,10 @@ const projects = [
     captions: ["产品介绍、用户画像与信息架构","设计规范与界面展示"]
   },
   {
-    title: "品牌视觉设计",
-    type: "品牌 / 视觉传达",
-    background: ["品牌视觉需要在有限的画面中建立清晰的识别印象。本组作品聚焦品牌元素的呈现，关注图形、色彩与版式之间的关系。", "浏览时可以留意主体与留白的安排，以及不同画面如何保持整体视觉的一致性。"],
-    idea: ["以色彩、图形和文字的组合组织画面，让主要信息具有明确的阅读顺序。通过对比例、间距与视觉重心的调整，形成相互呼应的展示效果。", "成品图片按顺序展示，点击任意一张可以放大查看细节。"],
-    summary: "这组展示强调品牌视觉的整体感与细节表达。后续延展时，色彩、字体和图形的使用仍需保持协调，才能在不同尺寸和场景中延续识别感。",
-    final: ["images/品牌1.png","images/品牌2.png","images/品牌3.png","images/品牌4.png"]
+    title: "WILDROOT", type: "户外品牌 / 视觉识别设计", book:"wildroot"
+  },
+  {
+    title: "多囊·知愈", type: "多囊卵巢综合征 / 信息图表设计", book:"pcos"
   },
   {
     title: "插画作品",
@@ -891,6 +921,59 @@ function block(article, heading, description){
 }
 const viewer = document.getElementById("image-viewer");
 const viewerImage = document.getElementById("viewer-image");
+function showCase(article,p){
+  article.id=p.book;
+  const book=element("div","casebook");
+  article.append(book);
+  function pic(n,label,cls=""){
+    const button=element("button",cls),img=element("img");
+    button.type="button";img.loading="lazy";img.alt=label;
+    img.src="media/"+(n?"wild"+n:"pcos")+".webp";
+    button.setAttribute("aria-label","放大查看"+label);
+    button.append(img);
+    button.onclick=()=>{
+      viewerImage.src=img.src;viewerImage.alt=label;
+      viewer.showModal();
+      if(cls.includes("crop")){
+        setZoom(true);
+        const focus=()=>{viewer.scrollLeft=cls.includes("icons")?0:viewer.scrollWidth;viewer.scrollTop=viewerImage.offsetTop+viewerImage.offsetHeight*(cls.includes("icons") ? .345 : .25)};
+        if(viewerImage.complete)focus();else viewerImage.addEventListener("load",focus,{once:true});
+      }
+    };
+    return button;
+  }
+  function group(cls,...items){const row=element("div",cls);row.append(...items);return row}
+  function note(tag,title,copy,cls="words"){
+    const h=element("h4","",title);h.prepend(element("small","",tag));
+    return group(cls,h,element("p","",copy));
+  }
+  if(p.book==="wildroot"){
+    book.append(pic(1,"WILDROOT 森林封面"),
+      note("01  /  IDENTITY","把山峰藏进 W","我把 W 中间的折角画成山峰的形状。把标志放到深绿色、米白色和黑色背景上，看看换了底色，山峰的轮廓还能不能一眼看清。"),
+      group("spread",pic(13,"标志的四种配色"),pic(18,"帐篷、指南针和山峰等辅助图形")),
+      group("spread duo",pic(24,"工作证正反面"),note("02  /  PACKAGING","从工作证到包装","工作证的正反面用了相反的深浅配色。我把帐篷放在纸袋上，把指南针做成吊牌上的图案，再让山峰沿着盒子的边缘连成一圈。","aside")),
+      group("spread",pic(35,"手提袋、吊牌与包装盒"),pic(33,"WILDROOT 户外背包")),
+      pic(28,"户外服装与鞋盒组合"),
+      note("03  /  OUTDOORS","从营地到门店","帐篷上的标志用了接近面料的深色，门店里则换成了浅色。把两种效果放在一起看，能看出同一个标志在不同距离、不同光线下的变化。"),
+      group("spread",pic(34,"山谷里的帐篷"),pic(40,"门店室内陈列")),
+      group("spread",pic(44,"森林主题广告"),pic(46,"户外广告牌")));
+  }else{
+    book.append(note("01  /  INFOGRAPHIC","从一张图开始","我把多囊卵巢综合征的相关信息分成几块。中间用插画和局部放大图解释卵泡的位置，左边用小图标整理生活习惯，底部用地图和柱状图展示地区与年龄差异。"),
+      group("paper",pic(0,"多囊·知愈完整海报")),
+      note("02  /  DETAILS","一大一小两组图形","我用粉色突出身体结构，用深蓝色画生活习惯和饮食图标。这样读者可以先看大图，再顺着颜色找到想了解的部分。"),
+      group("spread",pic(0,"卵巢与卵泡细节","crop"),pic(0,"生活习惯图标","crop icons")),
+      element("p","footnote","信息图表设计作品，图中数据与健康建议未经独立核实，仅供设计展示。"));
+  }
+}
+function setZoom(on){
+  viewer.classList.toggle("enlarged",on);
+  document.getElementById("zoom-viewer").textContent=on?"适应窗口":"查看原图";
+  viewer.scrollTo(0,0);
+}
+const toggleZoom=()=>setZoom(!viewer.classList.contains("enlarged"));
+viewerImage.onclick=toggleZoom;
+document.getElementById("zoom-viewer").onclick=toggleZoom;
+viewer.addEventListener("close",()=>setZoom(false));
 function showFilm(article,p){
   article.id="seventh";
   const reel=element("div","reel");
@@ -947,6 +1030,7 @@ projects.forEach((p,index)=>{
     if(p.award) highlights.append(element("p","project-award",p.award));
     article.append(highlights);
   }
+  if(p.book){showCase(article,p);document.getElementById("projects").append(article);return;}
   if(p.video){showFilm(article,p);document.getElementById("projects").append(article);return;}
   block(article,"01 / 需求背景",p.background);
   block(article,"02 / 设计思路",p.idea);
