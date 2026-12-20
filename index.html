@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <link rel="preload" as="image" type="image/webp" href="media/ui0-preview.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="media/ui1-preview.webp">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>周睿 · 视觉传达设计作品集</title>
 
@@ -966,6 +968,29 @@ body {
   </dialog>
 
   <script>
+const previews={
+ "images/yule-ui-01.png":"ui0",
+ "images/yule-ui-02.png":"ui1",
+ "media/pcos.webp":"pcos",
+ "media/lin.png":"lin",
+ "media/shen.png":"shen"
+};
+function projectImage(img,path){
+ const key=previews[path];
+ img.decoding="async";
+ img.loading=key==="ui0"||key==="ui1"?"eager":"lazy";
+ if(key==="ui0")img.fetchPriority="high";
+ if(key)img.srcset="media/"+key+"-preview.webp 1x";
+ img.src=path;
+}
+document.addEventListener("error",event=>{
+ const img=event.target;
+ if(!(img instanceof HTMLImageElement)||!img.closest("#projects")||!img.getAttribute("src"))return;
+ if(img.hasAttribute("srcset")){img.removeAttribute("srcset");return;}
+ if(img.dataset.retried)return;
+ img.dataset.retried="1";
+ setTimeout(()=>{if(!img.naturalWidth)img.src=img.src},1200);
+},true);
 const projects = [
   {
     title: "夕乐出行", category: "UI 设计", anchor: "yule", type: "适老化出行 APP",
@@ -1023,7 +1048,7 @@ function showCase(article,p){
   function pic(n,label,cls=""){
     const button=element("button",cls),img=element("img");
     button.type="button";img.loading="lazy";img.alt=label;
-    img.src="media/"+(typeof n==="string"?"x-"+n:n?"wild"+n:"pcos")+".webp";
+    projectImage(img,"media/"+(typeof n==="string"?"x-"+n:n?"wild"+n:"pcos")+".webp");
     button.setAttribute("aria-label","放大查看"+label);
     button.append(img);
     button.onclick=()=>{
@@ -1124,7 +1149,7 @@ function showFilm(article,p){
   film.onended=()=>{film.hidden=true;cover.hidden=false};
   p.final.forEach((src,i)=>{
     const btn=element("button","zoom"),img=element("img");
-    img.src=src;img.loading="lazy";img.alt=p.captions[i]+"角色设定图";
+    projectImage(img,src);img.alt=p.captions[i]+"角色设定图";
     btn.append(img);reel.querySelector(".sheet").append(btn);
   });
   reel.querySelectorAll(".zoom").forEach(btn=>{
@@ -1217,7 +1242,7 @@ projects.forEach((p,index)=>{
     const image = element("img");
     image.alt = p.captions?.[i] || p.title + " " + (i+1);
     image.loading = "lazy";
-    image.src = "./" + src.split("/").map(encodeURIComponent).join("/");
+    projectImage(image,src);
     button.setAttribute("aria-label","放大 " + image.alt);
     button.append(image);
     button.onclick = ()=>{
@@ -1271,6 +1296,10 @@ projects.forEach((p,index)=>{
  document.addEventListener("click",e=>{if(compact.matches&&!menu.contains(e.target))menu.open=false});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&compact.matches&&menu.open){menu.open=false;trigger.focus()}});
 })();
+const nearby="IntersectionObserver" in window ? new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){e.target.loading="eager";nearby.unobserve(e.target)}
+},{rootMargin:"1900px 0px"}) : null;
+if(nearby)document.querySelectorAll('#projects img[loading="lazy"]').forEach(img=>nearby.observe(img));
 function closeViewer(){
   if(viewer.classList.contains("closing")) return;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){viewer.close();return;}
@@ -1282,7 +1311,7 @@ viewer.addEventListener("cancel",e=>{e.preventDefault();closeViewer();});
 viewer.addEventListener("click",e=>{if(e.target===viewer) closeViewer();});
 viewer.addEventListener("close",()=>{viewerImage.style.filter="";viewerImage.removeAttribute("src")});
 
-if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce), (max-width: 900px), (pointer: coarse)").matches){
   const targets = Array.from(document.querySelectorAll(
     ".project-header,.project-block,.image-slot,.skill,.section-heading"
   )).filter(el=>!el.querySelector(".image-slot"));
@@ -1291,9 +1320,9 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
       const el = entry.target;
       const bounds = entry.rootBounds;
       el.dataset.edge = bounds && entry.boundingClientRect.top < bounds.top ? "top" : "bottom";
-      el.classList.toggle("is-visible",entry.isIntersecting && entry.intersectionRatio >= .08);
+      if(entry.isIntersecting){el.classList.add("is-visible");observer.unobserve(el);}
     });
-  },{threshold:[0,.08]});
+  },{threshold:0,rootMargin:"350px 0px"});
   targets.forEach(el=>{el.classList.add("reveal");observer.observe(el);});
   document.documentElement.classList.add("motion-ready");
 }
@@ -1402,15 +1431,17 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
     if(previous) phase+=Math.min(now-previous,50)*.00052;
     previous=now;draw(phase);frame=requestAnimationFrame(tick);
   }
+  let onScreen=true;
   function sync(){
     cancelAnimationFrame(frame);previous=0;
     if(reduced.matches){draw(2.05);return;}
-    if(!document.hidden) frame=requestAnimationFrame(tick);
+    if(onScreen&&!document.hidden) frame=requestAnimationFrame(tick);
   }
   if("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
   else window.addEventListener("resize",resize);
   document.addEventListener("visibilitychange",sync);
   reduced.addEventListener("change",sync);
+  if("IntersectionObserver" in window)new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;sync()}).observe(canvas);
   resize();sync();
 })();
 
