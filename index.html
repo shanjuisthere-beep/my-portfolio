@@ -1020,8 +1020,8 @@ const projects = [
     final: ["images/插画1.jpg","images/插画2.jpg"]
   },
   {
-    title: "第七个丈夫", category: "AI 短剧设计", anchor: "seventh", type: "悬疑短剧片段 · 12 秒",
-    video: "media/seventh.mp4",
+    title: "第七个丈夫", category: "AI 短剧设计", anchor: "seventh", type: "悬疑短剧 · 1 分 40 秒",
+    video: "media/seventh-full.mp4",
     final: ["media/lin.png","media/shen.png"],
     captions: ["林晚 · 自由插画师","沈砚 · 刑警"]
   }
@@ -1120,24 +1120,24 @@ function showFilm(article,p){
   article.id="seventh";
   const reel=element("div","reel");
   reel.innerHTML=`
-    <button class="premiere" type="button" aria-label="播放《第七个丈夫》，约12秒">
-      <span><small>THE SEVENTH HUSBAND</small><strong>第七个丈夫</strong><b>▶　播放短片　00:12</b></span>
+    <button class="premiere" type="button" aria-label="播放《第七个丈夫》，约1分40秒">
+      <span><small>THE SEVENTH HUSBAND</small><strong>第七个丈夫</strong><b>▶　播放短片　01:40</b></span>
     </button>
     <video playsinline controls preload="none" hidden aria-label="第七个丈夫" poster="media/still-1.jpg"></video>
-    <div class="note"><h4><small>01　/　SCENE</small>审讯室里</h4>
-    <p>桌上摊着几张证件照。林晚的手指停在其中一张上。做这段短片时，我想让人先注意到桌上的照片，再去看两个人的表情。</p></div>
+    <div class="note"><h4><small>01　/　SCENE</small>审讯与回忆</h4>
+    <p>我用冷色顶光照亮审讯室，林晚和沈砚分坐在长桌两端。切到林晚的回忆时，床头灯把两个人笼在暖光里。灯光和人物之间的距离，帮我把两个时空区分开。</p></div>
     <div class="pair">
-      <button class="zoom"><img loading="lazy" src="media/still-3.jpg" alt="沈砚隔着桌子看向林晚"></button>
-      <button class="zoom"><img loading="lazy" src="media/still-4.jpg" alt="林晚抬眼回应沈砚"></button>
+      <button class="zoom"><img loading="lazy" src="media/film2.jpg" alt="冷色顶光下的审讯室"></button>
+      <button class="zoom"><img loading="lazy" src="media/film1.jpg" alt="林晚回忆中的暖色卧室"></button>
     </div>
     <div class="paper">
       <div class="note"><h4><small>02　/　CHARACTERS</small>林晚与沈砚</h4>
       <p>我先用 ChatGPT 做了两张角色设定图。林晚穿浅色毛衣，头发有点乱，眼睛看起来很累。沈砚穿深色衬衫，袖子挽到小臂。为了让他们换个角度也能被认出来，我把侧脸、正脸和几种表情都放在了图里。</p></div>
       <div class="pair sheet"></div>
     </div>
-    <div class="detail"><button class="zoom"><img loading="lazy" src="media/still-2.jpg" alt="林晚戴着戒指的手停在一张证件照上"></button>
-      <div><h4><small>03　/　DETAIL</small>手上的戒指</h4>
-      <p>我把设定图交给 AI 生成视频时，特意关注手部近景。手指停在哪张照片上、戒指有没有留下来，都会影响这一幕怎么被理解。</p></div>
+    <div class="detail"><button class="zoom"><img loading="lazy" src="media/film4.jpg" alt="林晚伸手接起电话"></button>
+      <div><h4><small>03　/　DETAIL</small>桌上的来电</h4>
+      <p>林晚递出结婚照后，手机响了。我把镜头压到桌面，先拍她伸向屏幕的手，再切回她的眼睛，让观众等着听电话那头的声音。</p></div>
     </div>`;
   article.append(reel);
   const film=reel.querySelector("video"), cover=reel.querySelector(".premiere");
@@ -1185,7 +1185,7 @@ const stories = {
     "数字解释了什么","两幅画的中间都比两侧亮，但亮的地方也包括衣服和头发。要判断视线是否先落在脸上，我会让观众短暂看图后指出第一眼看到的位置，再决定是否压暗裙摆和背景。"
   ],
   "第七个丈夫":[
-    "只有 12 秒，怎样用一个动作把观众带进审讯室？"
+    "一张结婚照和一通来电，怎样让审讯室里的气氛变得不安？"
   ]
 };
 function finishProject(article,p){
