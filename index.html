@@ -1003,7 +1003,7 @@ const projects = [
     captions: ["产品介绍、用户画像与信息架构","设计规范与界面展示"]
   },
   {
-    title: "WILDROOT", category: "品牌视觉设计", anchor: "wildroot", type: "户外品牌视觉识别系统 · 金缕坊标志制图", book:"wildroot"
+    title: "WILDROOT", category: "品牌视觉设计", anchor: "wildroot", type: "户外品牌视觉识别系统", book:"wildroot"
   },
   {
     title: "息间", category: "展陈设计", anchor: "xijian", type: "SPA 品牌展示空间 · 个人课程方案 · 约 240 ㎡", book:"xijian"
@@ -1048,7 +1048,7 @@ function showCase(article,p){
   function pic(n,label,cls=""){
     const button=element("button",cls),img=element("img");
     button.type="button";img.loading="lazy";img.alt=label;
-    projectImage(img,n==="grid"?"media/art-4.webp":"media/"+(typeof n==="string"?"x-"+n:n?"wild"+n:"pcos")+".webp");
+    projectImage(img,"media/"+(typeof n==="string"?"x-"+n:n?"wild"+n:"pcos")+".webp");
     button.setAttribute("aria-label","放大查看"+label);
     button.append(img);
     button.onclick=()=>{
@@ -1098,7 +1098,7 @@ function showCase(article,p){
       pic(28,"户外服装与鞋盒组合"),
       note("03  /  OUTDOORS","从营地到门店","帐篷上的标志用了接近面料的深色，门店里则换成了浅色。把两种效果放在一起看，能看出同一个标志在不同距离、不同光线下的变化。"),
       group("spread",pic(34,"山谷里的帐篷"),pic(40,"门店室内陈列")),
-      group("spread",pic(44,"森林主题广告"),pic(46,"户外广告牌")),group("spread duo",pic("grid","金缕坊标志标准化制图"),note("04  /  LOGO GRID","金缕坊 · 标志制图","在另一组标志练习里，我把金缕坊的图案放进 41X × 41X 的方格。先找出上下左右的中心线，再沿着圆弧看交接的位置，检查两边的花瓣能不能对齐。","aside")));
+      group("spread",pic(44,"森林主题广告"),pic(46,"户外广告牌")) );
   }else{
     book.append(note("01  /  INFOGRAPHIC","从一张图开始","我把多囊卵巢综合征的相关信息分成几块。中间用插画和局部放大图解释卵泡的位置，左边用小图标整理生活习惯，底部用地图和柱状图展示地区与年龄差异。"),
       group("paper",pic(0,"多囊·知愈完整海报")),
