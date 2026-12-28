@@ -840,7 +840,14 @@ body {
  #skills .skill li:last-child{border:0;padding-bottom:0}
 }
 </style>
-</head>
+<style>
+.planet-link,.planet-tabs button{display:inline-block;padding:10px 17px;border-radius:30px;border:1px solid #8f524b66;font:inherit;cursor:pointer;background:none;color:#693c39;text-decoration:none}
+.planet-link,.planet-tabs button[aria-pressed=true]{background:#753f41;color:#fff5e6}
+.planet-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}
+.planet-shot{display:block;width:100%;padding:0;border:none;background:transparent;cursor:zoom-in}
+.planet-shot img{display:block;width:100%;aspect-ratio:1.96;object-fit:cover;object-position:top}
+@media(max-width:650px){.planet-tabs button{font-size:13px;padding:8px 11px}.planet-shot img{aspect-ratio:1.42}}
+</style></head>
 
 <body>
 
@@ -1003,6 +1010,9 @@ const projects = [
     captions: ["产品介绍、用户画像与信息架构","设计规范与界面展示"]
   },
   {
+    title:"音乐星球",category:"网页设计",anchor:"planet",type:"音乐播放器 · Figma 交互原型"
+  },
+  {
     title: "WILDROOT", category: "品牌视觉设计", anchor: "wildroot", type: "户外品牌视觉识别系统", book:"wildroot"
   },
   {
@@ -1159,6 +1169,7 @@ function showFilm(article,p){
   });
 }
 const stories = {
+  "音乐星球":["有时我想直接搜一首歌，有时我只想随便听听。这两种时候，打开同一个首页，我会先点哪里？"],
   "夕乐出行":[
     "一个人出门，交通出行和紧急求助，哪一个更容易找到？",
     "对照原型看入口","从首页可以直接找到「交通出行」，「紧急求助」则归在「便捷生活」下。按信息架构数，找到求助要多进一层。这个差别让我重新考虑，紧急功能是否应该单独放到首页。",
@@ -1216,6 +1227,30 @@ projects.forEach((p,index)=>{
     if(p.role) highlights.append(element("p","project-role",p.role));
     if(p.award) highlights.append(element("p","project-award",p.award));
     article.append(highlights);
+  }
+  if(p.anchor==="planet"){
+    const link=element("a","planet-link","在 Figma 体验原型 ↗");
+    link.href="https://www.figma.com/proto/PG7HmX1LEQC48NqE0aC4ak/A13-%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8-%E5%8F%AF%E8%B7%B3%E8%BD%AC?node-id=1-2&p=f&t=TxBxn5pgpd8clbF7-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1";link.target="_blank";link.rel="noopener noreferrer";
+    article.append(link);
+    const labels=["首页","音乐分类","搜索","精选歌单","发现音乐","音乐分享","播放器","个人中心","登录","设置"];
+    for(const [title,copy,ids] of [
+      ["01 / 找一首歌，或随便逛逛","知道歌名时，可以从顶部进入搜索页，按歌曲、歌手或专辑来找。没想好听什么时，首页往下就是热门推荐和音乐分类。",[0,2,1,3]],
+      ["02 / 下一首听什么","我把唱片和播放控件放在左边，右边留给播放列表、歌词和播放队列。想换歌时，眼前还有当前这首歌的封面。",[6,4,5]],
+      ["03 / 我的音乐空间","个人中心把收藏和最近的听歌记录放在一起，登录和设置各有独立页面。",[7,8,9]]
+    ]){
+      const section=block(article,title,copy),row=element("div","planet-grid");
+      const tabs=element("div","planet-tabs"),btn=element("button","planet-shot"),img=element("img");
+      img.loading="lazy";btn.type="button";btn.append(img);
+      btn.onclick=()=>{viewerImage.src=img.src;viewerImage.alt=img.alt;viewer.showModal()};
+      ids.forEach((id,k)=>{
+        const tab=element("button","",labels[id]);tab.type="button";
+        tab.onclick=()=>{for(const item of tabs.children)item.setAttribute("aria-pressed",String(item===tab));
+          img.src="media/planet"+id+".webp";img.alt="音乐星球 · "+labels[id];btn.setAttribute("aria-label","放大完整画板 "+labels[id])};
+        tabs.append(tab);if(!k)tab.click();else tab.setAttribute("aria-pressed","false");
+      });
+      row.append(tabs,btn);section.append(row);
+    }
+    finishProject(article,p);return;
   }
   if(p.book){showCase(article,p);finishProject(article,p);return;}
   if(p.video){showFilm(article,p);finishProject(article,p);return;}
