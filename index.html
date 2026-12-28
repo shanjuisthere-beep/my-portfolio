@@ -718,7 +718,7 @@ body {
  .reel h4 small{margin-bottom:.55em}
 }
 
-#pcos,#wildroot{scroll-margin-top:36px}
+#wildroot{scroll-margin-top:36px}
 .casebook{container-type:inline-size;background:#152b22;color:#f4f0e6}
 .casebook .spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
 .casebook button{background:none;display:block;padding:0;border:0;width:100%;cursor:zoom-in;overflow:hidden}
@@ -731,13 +731,6 @@ body {
 .casebook .duo{grid-template-columns:1fr 1fr;align-items:center;background:#e9e5da;color:#193126}
 .casebook .aside{padding:5cqw}
 .casebook .aside p{margin-top:1em}
-#pcos .casebook{background:#293962;color:#fff7f1}
-#pcos .casebook small{color:#fdbbbe}
-#pcos .paper{padding:3cqw;background:#e3ddda}
-#pcos .crop{aspect-ratio:1.6;position:relative;background:#eeeae5}
-#pcos .crop img{position:absolute;max-width:none;width:135%;top:-45%;left:-35%}
-#pcos .icons img{width:362%;top:-177%;left:0}
-#pcos .footnote{font-size:14px;padding:1.4em 5%;text-align:center}
 #image-viewer .viewer-bar{position:sticky;top:0;z-index:2;gap:10px}
 #image-viewer .viewer-bar button{background:#f3eddf}
 #viewer-image{cursor:zoom-in}
@@ -814,7 +807,7 @@ body {
 #yule img{aspect-ratio:auto 756/1069}
 #illustration img{aspect-ratio:auto 1079/1579}
 #wildroot img{aspect-ratio:auto 567/427}
-#pcos img,#xijian .fullboard img{aspect-ratio:auto 1055/1491}
+#xijian .fullboard img{aspect-ratio:auto 1055/1491}
 #xijian img[src$="x-1.webp"]{aspect-ratio:auto 1536/482}
 #xijian img[src$="x-axo.webp"],#xijian img[src$="x-5.webp"]{aspect-ratio:auto 16/11}
 #xijian img[src$="x-flow.webp"]{aspect-ratio:auto 2800/2050}
@@ -880,7 +873,7 @@ body {
           <div class="cover-label cover-br">周睿 / ZHOU RUI</div>
         </div>
         <div class="cover-footer">
-          <span>品牌视觉 · 信息图表 · 插画 · UI 设计</span>
+          <span>品牌视觉 · 网页设计 · 插画 · UI 设计</span>
           <a href="#work">向下浏览作品 ↓</a>
         </div>
       </div>
@@ -978,7 +971,6 @@ body {
 const previews={
  "images/yule-ui-01.png":"ui0",
  "images/yule-ui-02.png":"ui1",
- "media/pcos.webp":"pcos",
  "media/lin.png":"lin",
  "media/shen.png":"shen"
 };
@@ -1019,9 +1011,6 @@ const projects = [
     title: "息间", category: "展陈设计", anchor: "xijian", type: "SPA 品牌展示空间 · 个人课程方案 · 约 240 ㎡", book:"xijian"
   },
   {
-    title: "多囊·知愈", category: "信息图表设计", anchor: "pcos", type: "多囊卵巢综合征信息可视化", book:"pcos"
-  },
-  {
     title: "插画作品", category: "插画设计", anchor: "illustration", type: "角色插画练习",
     background: "画这组六张时，我给自己留了一个问题：背景里有幕布、藤蔓和珊瑚，人物怎样才能被一眼看见？",
     idea: "我把两张绿色的画放在一起看。一张让藤蔓绕着倒悬的人物生长，另一张让白鸽和裙摆一起亮起来。到了水下那张，我把人物放低，头顶空出一大片蓝色。",
@@ -1058,7 +1047,7 @@ function showCase(article,p){
   function pic(n,label,cls=""){
     const button=element("button",cls),img=element("img");
     button.type="button";img.loading="lazy";img.alt=label;
-    projectImage(img,"media/"+(typeof n==="string"?"x-"+n:n?"wild"+n:"pcos")+".webp");
+    projectImage(img,"media/"+(typeof n==="string"?"x-"+n:"wild"+n)+".webp");
     button.setAttribute("aria-label","放大查看"+label);
     button.append(img);
     button.onclick=()=>{
@@ -1109,12 +1098,6 @@ function showCase(article,p){
       note("03  /  OUTDOORS","从营地到门店","帐篷上的标志用了接近面料的深色，门店里则换成了浅色。把两种效果放在一起看，能看出同一个标志在不同距离、不同光线下的变化。"),
       group("spread",pic(34,"山谷里的帐篷"),pic(40,"门店室内陈列")),
       group("spread",pic(44,"森林主题广告"),pic(46,"户外广告牌")) );
-  }else{
-    book.append(note("01  /  INFOGRAPHIC","从一张图开始","我把多囊卵巢综合征的相关信息分成几块。中间用插画和局部放大图解释卵泡的位置，左边用小图标整理生活习惯，底部用地图和柱状图展示地区与年龄差异。"),
-      group("paper",pic(0,"多囊·知愈完整海报")),
-      note("02  /  DETAILS","一大一小两组图形","我用粉色突出身体结构，用深蓝色画生活习惯和饮食图标。这样读者可以先看大图，再顺着颜色找到想了解的部分。"),
-      group("spread",pic(0,"卵巢与卵泡细节","crop"),pic(0,"生活习惯图标","crop icons")),
-      element("p","footnote","信息图表设计作品，图中数据与健康建议未经独立核实，仅供设计展示。"));
   }
 }
 function setZoom(on){
@@ -1184,11 +1167,6 @@ const stories = {
     "一个想进店试香的人，和一个刚结束理疗的人，会在哪里碰面？",
     "沿着图上的两条线走一遍","从接待台往里看，曲墙挡住了三间理疗室的门。再沿着虚线看，工作人员和顾客仍要共用墙后的走廊。曲墙解决了视线遮挡，通行还会互相影响。",
     "下一版先改哪一处","我会先把常用物品的收纳点移近理疗室，再在两版平面图上模拟同一轮接待和补货，比较服务人员的步行距离和两条路线的重叠长度。"
-  ],
-  "多囊·知愈":[
-    "第一次听到“多囊”，读者会先看懂它发生在哪里，还是先被一整页数字难住？",
-    "把海报缩到手机宽度","缩小后，中间的粉色插画依然醒目，底部地图和柱状图的标注却很难直接读清。所以我保留整张海报，也加了局部图和原图查看，方便在整体和细节之间切换。",
-    "读者能找到答案吗？","下一步先核对数据来源和统计口径，再请读者分别在整图版和分区版里找到卵泡示意、读出指定年龄段的图例，比较查找用时和答对的比例。"
   ],
   "插画作品":[
     "拿掉颜色，这组六幅画里的人物还能从暗背景里显出来吗？",
