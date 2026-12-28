@@ -1003,7 +1003,7 @@ const projects = [
     captions: ["产品介绍、用户画像与信息架构","设计规范与界面展示"]
   },
   {
-    title: "WILDROOT", category: "品牌视觉设计", anchor: "wildroot", type: "户外品牌视觉识别系统", book:"wildroot"
+    title: "WILDROOT", category: "品牌视觉设计", anchor: "wildroot", type: "户外品牌视觉识别系统 · 金缕坊标志制图", book:"wildroot"
   },
   {
     title: "息间", category: "展陈设计", anchor: "xijian", type: "SPA 品牌展示空间 · 个人课程方案 · 约 240 ㎡", book:"xijian"
@@ -1013,11 +1013,11 @@ const projects = [
   },
   {
     title: "插画作品", category: "插画设计", anchor: "illustration", type: "角色插画练习",
-    background: "第一幅里，我让人物坐在圆环中间，像被幕布围起来的舞台演员。第二幅没有聚光灯，人物穿的又是黑裙子，裙摆很容易和暗处连成一片。",
-    idea: "第一幅用金色圆环框住上半身，再用浅色衣服接住光。第二幅把亮色留在银紫色长发上，让发丝从肩膀一直垂到腰侧，背后露出两块斜向的黄色。",
+    background: "画这组六张时，我给自己留了一个问题：背景里有幕布、藤蔓和珊瑚，人物怎样才能被一眼看见？",
+    idea: "我把两张绿色的画放在一起看。一张让藤蔓绕着倒悬的人物生长，另一张让白鸽和裙摆一起亮起来。到了水下那张，我把人物放低，头顶空出一大片蓝色。",
     poster: true,
-    captions: ["红幕与圆环","银发与斜光"],
-    final: ["images/插画1.jpg","images/插画2.jpg"]
+    captions: ["红幕与圆环","银发与斜光","藤蔓与倒影","掌心与白鸽","绯红帷幕","深水与珊瑚"],
+    final: ["images/插画1.jpg","images/插画2.jpg","media/art-0.webp","media/art-3.webp","media/art-1.webp","media/art-2.webp"]
   },
   {
     title: "第七个丈夫", category: "AI 短剧设计", anchor: "seventh", type: "悬疑短剧 · 1 分 40 秒",
@@ -1048,7 +1048,7 @@ function showCase(article,p){
   function pic(n,label,cls=""){
     const button=element("button",cls),img=element("img");
     button.type="button";img.loading="lazy";img.alt=label;
-    projectImage(img,"media/"+(typeof n==="string"?"x-"+n:n?"wild"+n:"pcos")+".webp");
+    projectImage(img,n==="grid"?"media/art-4.webp":"media/"+(typeof n==="string"?"x-"+n:n?"wild"+n:"pcos")+".webp");
     button.setAttribute("aria-label","放大查看"+label);
     button.append(img);
     button.onclick=()=>{
@@ -1098,7 +1098,7 @@ function showCase(article,p){
       pic(28,"户外服装与鞋盒组合"),
       note("03  /  OUTDOORS","从营地到门店","帐篷上的标志用了接近面料的深色，门店里则换成了浅色。把两种效果放在一起看，能看出同一个标志在不同距离、不同光线下的变化。"),
       group("spread",pic(34,"山谷里的帐篷"),pic(40,"门店室内陈列")),
-      group("spread",pic(44,"森林主题广告"),pic(46,"户外广告牌")));
+      group("spread",pic(44,"森林主题广告"),pic(46,"户外广告牌")),group("spread duo",pic("grid","金缕坊标志标准化制图"),note("04  /  LOGO GRID","金缕坊 · 标志制图","在另一组标志练习里，我把金缕坊的图案放进 41X × 41X 的方格。先找出上下左右的中心线，再沿着圆弧看交接的位置，检查两边的花瓣能不能对齐。","aside")));
   }else{
     book.append(note("01  /  INFOGRAPHIC","从一张图开始","我把多囊卵巢综合征的相关信息分成几块。中间用插画和局部放大图解释卵泡的位置，左边用小图标整理生活习惯，底部用地图和柱状图展示地区与年龄差异。"),
       group("paper",pic(0,"多囊·知愈完整海报")),
@@ -1180,9 +1180,9 @@ const stories = {
     "读者能找到答案吗？","下一步先核对数据来源和统计口径，再请读者分别在整图版和分区版里找到卵泡示意、读出指定年龄段的图例，比较查找用时和答对的比例。"
   ],
   "插画作品":[
-    "拿掉颜色，两张画里的人物还能从暗背景里显出来吗？",
-    "切到灰度看明暗","我把两幅画缩到 120 × 175 像素，按同一标准转成灰度图，比较上半身附近同一高度的三块等大区域。按 0 到 255 的灰度值计算，第一幅中间是 101，左右都是 58。第二幅中间是 93，左右是 55 和 45。灰度越高，画面越亮。",
-    "数字解释了什么","两幅画的中间都比两侧亮，但亮的地方也包括衣服和头发。要判断视线是否先落在脸上，我会让观众短暂看图后指出第一眼看到的位置，再决定是否压暗裙摆和背景。"
+    "拿掉颜色，这组六幅画里的人物还能从暗背景里显出来吗？",
+    "切到灰度看明暗","我把前两幅画缩到 120 × 175 像素，按同一标准转成灰度图，比较上半身附近同一高度的三块等大区域。按 0 到 255 的灰度值计算，第一幅中间是 101，左右都是 58。第二幅中间是 93，左右是 55 和 45。灰度越高，画面越亮。",
+    "数字解释了什么","前两幅画的中间都比两侧亮，但亮的地方也包括衣服和头发。要判断视线是否先落在脸上，我会让观众短暂看图后指出第一眼看到的位置，再决定是否压暗裙摆和背景。"
   ],
   "第七个丈夫":[
     "一张结婚照和一通来电，怎样让审讯室里的气氛变得不安？"
